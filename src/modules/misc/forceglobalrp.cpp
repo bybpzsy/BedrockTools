@@ -53,7 +53,7 @@ void ForceGlobalRPModule::initFunc2() {
 }
 
 ForceGlobalRPModule::ForceGlobalRPModule()
-    : Module("ForceGlobalRP", "force to use global resource packs if the server has the `Required Packs` Option enabled & forcing the use of Vibrant Visuals on a server that forces it to be turned off.") {
+    : Module("ForceGlobalRP", "当服务器开启 `Required Packs` 选项时强制使用全局资源包，并在强制关闭 Vibrant Visuals 的服务器上强制开启它。") {
     g_forceGlobalRPMod = this;
 }
 
