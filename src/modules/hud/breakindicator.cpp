@@ -25,7 +25,7 @@ static void indicatorHSVtoRGB(float h, float s, float v, float& out_r, float& ou
 }
 
 BreakIndicatorModule::BreakIndicatorModule()
-    : Module("Break Indicator", "Displays a progress bar when breaking blocks.") {
+    : Module("Break Indicator", "破坏方块时显示进度条") {
 }
 
 void BreakIndicatorModule::onInit() {
