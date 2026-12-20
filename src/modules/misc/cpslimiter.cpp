@@ -9,7 +9,7 @@ constexpr int kMaxCps = 30;
 }
 
 CpsLimiterModule::CpsLimiterModule()
-    : Module("CPS Limiter", "Limits left and right mouse clicks before they reach Minecraft.") {
+    : Module("CPS Limiter", "限制左右键点击传入游戏") {
 }
 
 void CpsLimiterModule::onEnable() {
