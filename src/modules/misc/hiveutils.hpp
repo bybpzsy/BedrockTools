@@ -50,7 +50,7 @@ public:
     bool autoMapVote = false;
     std::string autoMapVoteRules;
     bool announceVote = false;
-    std::string announceVoteMessage = "@here vote for {map}!";
+    std::string announceVoteMessage = "@here 投票给 {map}！";
     bool mapAvoider = false;
     std::string mapAvoiderRules;
     int requeueKeybind = 0;
