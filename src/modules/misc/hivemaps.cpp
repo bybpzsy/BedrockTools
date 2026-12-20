@@ -348,16 +348,16 @@ void refreshMapsAsync(std::string gameId, bool force, std::function<void()> call
                 entry.error.clear();
                 shouldSave = true;
             } else if (response.ok()) {
-                entry.error = "Hive API returned invalid map data";
+                entry.error = "Hive API 返回了无效的地图数据";
             } else if (response.status == 404) {
                 entry.maps.clear();
                 entry.updatedAt = nowSeconds();
                 entry.error = "Hive未提供此游戏的可选地图列表";
                 shouldSave = true;
             } else if (response.status == 429) {
-                entry.error = response.retryAfter.empty() ? "Hive API 已达速率限制" : "Hive API rate limited; retry after " + response.retryAfter;
+                entry.error = response.retryAfter.empty() ? "Hive API 已达速率限制" : "Hive API 触发限流，请在之后重试 " + response.retryAfter;
             } else if (response.status > 0) {
-                entry.error = "Hive API returned HTTP " + std::to_string(response.status);
+                entry.error = "Hive API 返回 HTTP " + std::to_string(response.status);
             } else {
                 entry.error = "Hive API 请求失败";
             }
