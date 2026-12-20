@@ -479,7 +479,7 @@ struct MotionBlurModule::State {
 };
 
 MotionBlurModule::MotionBlurModule()
-    : Module("Motion Blur", "Blurs camera motion in the world while keeping the hand and HUD sharp."), m_state(std::make_unique<State>()) {
+    : Module("Motion Blur", "模糊世界视角移动但保持手部与HUD清晰"), m_state(std::make_unique<State>()) {
     instance = this;
 }
 
@@ -758,8 +758,8 @@ void MotionBlurModule::onMenuRegistered() {
     ConfigNodeV2 depth;
     depth.id = "depthBlur";
     depth.key = "depthBlur";
-    depth.title = "Movement Blur";
-    depth.description = "Blur movement through the world when depth information is available.";
+    depth.title.title = "移动模糊";
+    depth.description.description = "有深度信息时模糊世界移动";
     depth.category = "blur";
     depth.type = ConfigControlTypeV2::Toggle;
     schema.node(std::move(depth));
