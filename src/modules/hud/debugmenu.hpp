@@ -60,7 +60,7 @@ public:
     
 public:
     std::string m_worldName = "N/A";
-    std::string m_biomeName = "Unknown";
+    std::string m_biomeName = "未知";
     
     float m_lerpYaw = 0.f;
     float m_lerpPitch = 0.f;
