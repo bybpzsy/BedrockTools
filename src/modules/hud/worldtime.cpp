@@ -8,15 +8,15 @@
 
 namespace {
 std::string formatWorldTime(int dayTicks, bool use24HourClock) {
-    if (dayTicks < 0) return "Time: --:--";
+    if (dayTicks < 0) return "时间: --:--";
     const int totalMinutes = ((dayTicks + 6000) % 24000) * 1440 / 24000;
     const int hour = totalMinutes / 60;
     const int minute = totalMinutes % 60;
     char text[32];
     if (use24HourClock) {
-        std::snprintf(text, sizeof(text), "Time: %02d:%02d", hour, minute);
+        std::snprintf(text, sizeof(text), "时间: %02d:%02d", hour, minute);
     } else {
-        std::snprintf(text, sizeof(text), "Time: %d:%02d %s",
+        std::snprintf(text, sizeof(text), "时间: %d:%02d %s",
                       hour % 12 == 0 ? 12 : hour % 12, minute, hour < 12 ? "AM" : "PM");
     }
     return text;
@@ -105,8 +105,8 @@ void WorldTimeModule::onMenuRegistered() {
     using namespace pl::modmenu;
     ConfigSchemaBuilder schema;
     schema.defaultCategory("clock")
-        .category("clock", "Clock", "世界时间显示格式")
-        .category("appearance", "Appearance", "Text and background");
+        .category("clock", "时钟", "世界时间显示格式")
+        .category("appearance", "外观", "文字与背景");
     auto node = [](const char* key, const char* title, const char* category, ConfigControlTypeV2 type) {
         ConfigNodeV2 value;
         value.id = key;
@@ -116,19 +116,19 @@ void WorldTimeModule::onMenuRegistered() {
         value.type = type;
         return value;
     };
-    auto format = node("m_use24HourClock", "Time Format", "clock", ConfigControlTypeV2::Choice);
+    auto format = node("m_use24HourClock", "时间格式", "clock", ConfigControlTypeV2::Choice);
     format.choiceStyle = ConfigChoiceStyleV2::Segmented;
-    format.options = {{"true", "24-hour"}, {"false", "12-hour (AM/PM)"}};
+    format.options = {{"true", "24-hour"}, {"false", "12 小时制 (AM/PM)"}};
     schema.node(std::move(format));
     schema.node(node("keybind", "按键", "clock", ConfigControlTypeV2::Keybind));
-    auto size = node("m_size", "Text Size", "appearance", ConfigControlTypeV2::SliderFloat);
+    auto size = node("m_size", "文字大小", "appearance", ConfigControlTypeV2::SliderFloat);
     size.minValue = "6";
     size.maxValue = "100";
     size.step = "1";
     size.unit = " px";
     schema.node(std::move(size));
-    schema.node(node("m_background", "Background", "appearance", ConfigControlTypeV2::Toggle));
-    auto opacity = node("m_backgroundOpacity", "Background Opacity", "appearance", ConfigControlTypeV2::SliderFloat);
+    schema.node(node("m_background", "背景", "appearance", ConfigControlTypeV2::Toggle));
+    auto opacity = node("m_backgroundOpacity", "背景不透明度", "appearance", ConfigControlTypeV2::SliderFloat);
     opacity.minValue = "0";
     opacity.maxValue = "1";
     opacity.step = "0.01";
