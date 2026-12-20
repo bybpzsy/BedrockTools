@@ -106,7 +106,7 @@ static bedrocktools::hooks::Handle installHook(bedrocktools::memory::SignatureId
 }
 
 WeatherChangerModule::WeatherChangerModule()
-    : Module("Weather Changer", "Force clear, rain, thunder, or snow locally.") {
+    : Module("Weather Changer", "本地强制晴天、下雨、雷暴或下雪。") {
     g_weatherMod = this;
 }
 
