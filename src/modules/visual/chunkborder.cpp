@@ -121,7 +121,7 @@ static void renderWorldOverlay(void* _this, void* screenContext) {
 }
 
 ChunkBorderModule::ChunkBorderModule()
-    : Module("Chunk Border", "Draws chunk borders.") {
+    : Module("Chunk Border", "绘制区块边界") {
     
     showInMenu = true;
     vertLineSpacing = 2.0f;
