@@ -226,7 +226,7 @@ static void renderWorldOverlay(void* _this, void* screenContext) {
 }
 
 BreadcrumbsModule::BreadcrumbsModule()
-    : Module("Breadcrumbs", "Draws a trail behind you as you walk.") {
+    : Module("Breadcrumbs", "行走时留下轨迹") {
     
     showInMenu = true;
 
