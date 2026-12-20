@@ -260,7 +260,7 @@ constexpr const char* activeSvg = R"svg(<svg viewBox="0 0 512 512" xmlns="http:/
 }
 
 FreelookModule::FreelookModule()
-    : Module("Freelook", "Look around without changing your player's facing or movement direction.") {
+    : Module("Freelook", "环顾而不改变角色朝向或移动方向") {
     moduleInstance = this;
 }
 
