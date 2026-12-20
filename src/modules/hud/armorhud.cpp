@@ -313,7 +313,7 @@ void renderPass(void* context, void*) {
 }
 
 ArmorHudModule::ArmorHudModule()
-    : Module("ArmorHUD", "Displays armor, offhand, and main-hand items with configurable durability information.") {
+    : Module("ArmorHUD", "显示护甲、副手与主手物品，支持可配置的耐久信息。") {
     moduleInstance = this;
 }
 
@@ -338,10 +338,10 @@ void ArmorHudModule::onMenuRegistered() {
     using namespace pl::modmenu;
     ConfigSchemaBuilder schema;
     schema.defaultCategory("equipment")
-        .category("equipment", "Equipment", "选择可见物品及其尺寸")
-        .category("durability", "Durability", "选择显示耐久的物品及内容")
-        .category("text", "Text", "Position and style of durability labels")
-        .category("editor", "HUD Editor", "HUD编辑时的放置与吸附");
+        .category("equipment", "装备", "选择可见物品及其尺寸")
+        .category("durability", "耐久", "选择显示耐久的物品及内容")
+        .category("text", "文本", "Position and style of durability labels")
+        .category("editor", "HUD 编辑器", "HUD编辑时的放置与吸附");
 
     auto node = [](std::string key, std::string title, std::string category, ConfigControlTypeV2 type) {
         ConfigNodeV2 value;
@@ -377,7 +377,7 @@ void ArmorHudModule::onMenuRegistered() {
         {"m_offhand", "Offhand"}, {"m_mainhand", "Main Hand"}
     };
     section("visible_items", "可见物品", "equipment");
-    auto equipment = node("equipment_slots", "Show Items", "equipment", ConfigControlTypeV2::ToggleGroup);
+    auto equipment = node("equipment_slots", "显示物品", "equipment", ConfigControlTypeV2::ToggleGroup);
     equipment.key.clear();
     equipment.section = "visible_items";
     equipment.choiceStyle = ConfigChoiceStyleV2::Chips;
@@ -389,8 +389,8 @@ void ArmorHudModule::onMenuRegistered() {
         const std::string key = std::string(slot.key) + "Size";
         slider(key.c_str(), std::string(slot.title) + " Size", "equipment", "item_sizes", "8", "100", slot.key);
     }
-    section("appearance", "Appearance", "equipment");
-    auto hotbarBackground = node("m_hotbarBackground", "Hotbar Background", "equipment", ConfigControlTypeV2::Toggle);
+    section("appearance", "外观", "equipment");
+    auto hotbarBackground = node("m_hotbarBackground", "快捷栏背景", "equipment", ConfigControlTypeV2::Toggle);
     hotbarBackground.section = "appearance";
     hotbarBackground.defaultValue = "true";
     schema.node(std::move(hotbarBackground));
@@ -406,7 +406,7 @@ void ArmorHudModule::onMenuRegistered() {
     durability.description = "为有耐久的已启用物品显示标签";
     durability.choiceStyle = ConfigChoiceStyleV2::Chips;
     for (const auto& slot : slots) {
-        const std::string key = std::string(slot.key) + "Durability";
+        const std::string key = std::string(slot.key) + "耐久";
         durability.options.push_back({key, slot.title, {}, key});
     }
     schema.node(std::move(durability));
@@ -415,7 +415,7 @@ void ArmorHudModule::onMenuRegistered() {
     auto contents = node("durability_fields", "显示数值", "durability", ConfigControlTypeV2::ToggleGroup);
     contents.key.clear();
     contents.section = "durability_contents";
-    contents.description = "Remaining and maximum combine as remaining / maximum. Percentage shows durability remaining.";
+    contents.description = "剩余/最大值合并显示为 剩余/最大；百分比显示剩余耐久。";
     contents.choiceStyle = ConfigChoiceStyleV2::Checklist;
     contents.options = {
         {"damage", "Damage Taken", {}, "m_showDamage"},
@@ -426,7 +426,7 @@ void ArmorHudModule::onMenuRegistered() {
     schema.node(std::move(contents));
 
     section("text_layout", "Label Placement", "text");
-    auto position = node("m_durabilityTextPosition", "Text Position", "text", ConfigControlTypeV2::Choice);
+    auto position = node("m_durabilityTextPosition", "文字位置", "text", ConfigControlTypeV2::Choice);
     position.section = "text_layout";
     position.choiceStyle = ConfigChoiceStyleV2::Segmented;
     position.options = {{"0", "Right"}, {"1", "Left"}, {"2", "Below"}};
@@ -434,13 +434,13 @@ void ArmorHudModule::onMenuRegistered() {
     schema.node(std::move(position));
     slider("m_durabilityTextGap", "距物品距离", "text", "text_layout", "0", "100");
     section("text_style", "Label Appearance", "text");
-    slider("m_durabilityTextSize", "Text Size", "text", "text_style", "6", "100");
-    auto color = node("m_textColor", "Text Color", "text", ConfigControlTypeV2::Color);
+    slider("m_durabilityTextSize", "文字大小", "text", "text_style", "6", "100");
+    auto color = node("m_textColor", "文字颜色", "text", ConfigControlTypeV2::Color);
     color.section = "text_style";
     color.defaultValue = "#FFFFFF";
     schema.node(std::move(color));
 
-    auto help = node("editor_help", "Move Items In The HUD Editor", "editor", ConfigControlTypeV2::Info);
+    auto help = node("editor_help", "在 HUD 编辑器中移动物品", "editor", ConfigControlTypeV2::Info);
     help.key.clear();
     help.description = "打开HUD编辑器分别拖动每项，保留现有位置";
     schema.node(std::move(help));
