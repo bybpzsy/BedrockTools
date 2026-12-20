@@ -433,8 +433,8 @@ void renderPass(void* context, void*) {
 }
 
 MapPreviewModule::MapPreviewModule()
-    : Module("MapPreview", "Shows the selected filled map without holding it "
-                           "in your main hand.") {
+    : Module("MapPreview", "无需手持即可显示选中的地图"
+                           "。") {
   moduleInstance = this;
 }
 
