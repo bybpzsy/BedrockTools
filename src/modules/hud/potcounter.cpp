@@ -47,7 +47,7 @@ std::uint32_t colorWithOpacity(const std::string& value, float opacity, std::uin
 }
 
 PotCounterModule::PotCounterModule()
-    : Module("Pot Counter", "Displays splash potions in the main inventory and offhand without double counting.") {}
+    : Module("Pot Counter", "主背包和副手显示投掷药水不重复计算") {}
 
 void PotCounterModule::onInit() {
     bedrocktools::core::InventoryAccess::get().initialize();
