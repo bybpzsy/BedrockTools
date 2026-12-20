@@ -5,7 +5,7 @@
 #include <limits>
 
 QuickLootModule::QuickLootModule()
-    : Module("Quick Loot", "Moves tapped item stacks from a container into your inventory.") {}
+    : Module("Quick Loot", "将点击的物品组从容器移入背包") {}
 
 void QuickLootModule::onInit() {
     m_handleAutoPlace = reinterpret_cast<HandleAutoPlaceFn>(
