@@ -108,7 +108,9 @@ void editorRenderHook(const void* self, void* inputRenderContext) {
 }
 
 NoTouchBorderModule::NoTouchBorderModule()
-    : Module("No Touch Border", "触控自定义时移除保留红区") {
+    : Module(
+          "No Touch Border",
+          "触控自定义时移除保留红区") {
     g_noTouchBorderModule = this;
 }
 
