@@ -479,7 +479,7 @@ struct MotionBlurModule::State {
 };
 
 MotionBlurModule::MotionBlurModule()
-    : Module("Motion Blur", "Blurs camera motion in the world while keeping the hand and HUD sharp."), m_state(std::make_unique<State>()) {
+    : Module("Motion Blur", "模糊世界视角移动但保持手部与HUD清晰"), m_state(std::make_unique<State>()) {
     instance = this;
 }
 
@@ -750,16 +750,16 @@ void MotionBlurModule::onMenuRegistered() {
         schema.node(std::move(node));
     };
     slider("intensity", "Strength", "blur", ConfigControlTypeV2::SliderFloat, "0", "5", "0.05",
-        "Amount of camera-motion blur. Values above 1 allow longer blur streaks.");
+        "镜头模糊强度，大于1拖影更长");
     slider("opacity", "Blend", "blur", ConfigControlTypeV2::SliderFloat, "0", "2", "0.05",
-        "Blend in the blurred world. Values above 1 boost blur strength further.");
+        "混合模糊世界，大于1强度更高");
     slider("samples", "Samples", "quality", ConfigControlTypeV2::SliderInt, "4", "8", "1");
     slider("resolutionScale", "Render Scale", "quality", ConfigControlTypeV2::SliderFloat, "0.5", "1", "0.05");
     ConfigNodeV2 depth;
     depth.id = "depthBlur";
     depth.key = "depthBlur";
-    depth.title = "Movement Blur";
-    depth.description = "Blur movement through the world when depth information is available.";
+    depth.title = "移动模糊";
+    depth.description = "有深度信息时模糊世界移动";
     depth.category = "blur";
     depth.type = ConfigControlTypeV2::Toggle;
     schema.node(std::move(depth));
