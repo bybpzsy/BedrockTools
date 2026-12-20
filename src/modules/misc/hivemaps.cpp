@@ -171,7 +171,7 @@ void loadCacheLocked() {
                 }
             }
             if (entry.httpStatus == 404 && entry.error.empty()) {
-                entry.error = "Hive does not expose a selectable map list for this game";
+                entry.error = "Hive未提供此游戏的可选地图列表";
             }
             if (entry.maps.empty() && game == "bed") entry.maps = gCache[game].maps;
             gCache[game] = std::move(entry);
@@ -352,14 +352,14 @@ void refreshMapsAsync(std::string gameId, bool force, std::function<void()> call
             } else if (response.status == 404) {
                 entry.maps.clear();
                 entry.updatedAt = nowSeconds();
-                entry.error = "Hive does not expose a selectable map list for this game";
+                entry.error = "Hive未提供此游戏的可选地图列表";
                 shouldSave = true;
             } else if (response.status == 429) {
-                entry.error = response.retryAfter.empty() ? "Hive API rate limit reached" : "Hive API rate limited; retry after " + response.retryAfter;
+                entry.error = response.retryAfter.empty() ? "Hive API 已达速率限制" : "Hive API rate limited; retry after " + response.retryAfter;
             } else if (response.status > 0) {
                 entry.error = "Hive API returned HTTP " + std::to_string(response.status);
             } else {
-                entry.error = "Hive API request failed";
+                entry.error = "Hive API 请求失败";
             }
             callbacks = std::move(gCallbacks[game]);
             gCallbacks.erase(game);
