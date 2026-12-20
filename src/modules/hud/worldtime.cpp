@@ -34,7 +34,7 @@ float calcTextWidth(const std::string& text, float size) {
 }
 
 WorldTimeModule::WorldTimeModule()
-    : Module("World Time", "Displays the world clock in 12-hour or 24-hour format.") {}
+    : Module("World Time", "以12或24小时制显示世界时间") {}
 
 WorldTimeModule::~WorldTimeModule() {
     bedrocktools::events::bus().unsubscribe(m_subscription);
@@ -105,7 +105,7 @@ void WorldTimeModule::onMenuRegistered() {
     using namespace pl::modmenu;
     ConfigSchemaBuilder schema;
     schema.defaultCategory("clock")
-        .category("clock", "Clock", "World time display format")
+        .category("clock", "Clock", "世界时间显示格式")
         .category("appearance", "Appearance", "Text and background");
     auto node = [](const char* key, const char* title, const char* category, ConfigControlTypeV2 type) {
         ConfigNodeV2 value;
@@ -120,7 +120,7 @@ void WorldTimeModule::onMenuRegistered() {
     format.choiceStyle = ConfigChoiceStyleV2::Segmented;
     format.options = {{"true", "24-hour"}, {"false", "12-hour (AM/PM)"}};
     schema.node(std::move(format));
-    schema.node(node("keybind", "Keybind", "clock", ConfigControlTypeV2::Keybind));
+    schema.node(node("keybind", "按键", "clock", ConfigControlTypeV2::Keybind));
     auto size = node("m_size", "Text Size", "appearance", ConfigControlTypeV2::SliderFloat);
     size.minValue = "6";
     size.maxValue = "100";
