@@ -15,7 +15,7 @@ public:
     void loadConfig(const nlohmann::json& j) override;
     void saveConfig(nlohmann::json& j) override;
 
-    std::string m_fakeName = "Levi User";
+    std::string m_fakeName = "Levi者";
     bool m_bold = false;
     bool m_italic = true;
     bool m_obfuscated = false;
