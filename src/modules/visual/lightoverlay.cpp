@@ -380,7 +380,7 @@ static void renderWorldOverlay(void* levelRenderer, void* screenContext) {
 }
 
 LightOverlayModule::LightOverlayModule()
-    : Module("Light Overlay", "Displays the light level of blocks on their faces.") {
+    : Module("Light Overlay", "在方块表面显示光照等级") {
 
     showInMenu = true;
     g_lightOverlayMod = this;
