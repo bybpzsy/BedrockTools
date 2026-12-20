@@ -110,7 +110,7 @@ void editorRenderHook(const void* self, void* inputRenderContext) {
 NoTouchBorderModule::NoTouchBorderModule()
     : Module(
           "No Touch Border",
-          "Removes reserved red zones from touch-control customization.") {
+          "触控自定义时移除保留红区") {
     g_noTouchBorderModule = this;
 }
 
