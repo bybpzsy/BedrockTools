@@ -732,8 +732,8 @@ void MotionBlurModule::onMenuRegistered() {
     using namespace pl::modmenu;
     ConfigSchemaBuilder schema;
     schema.defaultCategory("blur")
-        .category("blur", "Motion Blur", "World motion and appearance")
-        .category("quality", "Quality", "Balance sharpness and performance");
+        .category("blur", "Motion Blur", "世界动态与外观")
+        .category("quality", "Quality", "平衡清晰度与性能");
     auto slider = [&](const char* key, const char* title, const char* category,
                       ConfigControlTypeV2 type, const char* low, const char* high, const char* step,
                       const char* description = "") {
@@ -749,12 +749,12 @@ void MotionBlurModule::onMenuRegistered() {
         node.step = step;
         schema.node(std::move(node));
     };
-    slider("intensity", "Strength", "blur", ConfigControlTypeV2::SliderFloat, "0", "5", "0.05",
+    slider("intensity", "力量", "blur", ConfigControlTypeV2::SliderFloat, "0", "5", "0.05",
         "镜头模糊强度，大于1拖影更长");
-    slider("opacity", "Blend", "blur", ConfigControlTypeV2::SliderFloat, "0", "2", "0.05",
+    slider("opacity", "混合", "blur", ConfigControlTypeV2::SliderFloat, "0", "2", "0.05",
         "混合模糊世界，大于1强度更高");
-    slider("samples", "Samples", "quality", ConfigControlTypeV2::SliderInt, "4", "8", "1");
-    slider("resolutionScale", "Render Scale", "quality", ConfigControlTypeV2::SliderFloat, "0.5", "1", "0.05");
+    slider("samples", "采样", "quality", ConfigControlTypeV2::SliderInt, "4", "8", "1");
+    slider("resolutionScale", "渲染缩放", "quality", ConfigControlTypeV2::SliderFloat, "0.5", "1", "0.05");
     ConfigNodeV2 depth;
     depth.id = "depthBlur";
     depth.key = "depthBlur";
