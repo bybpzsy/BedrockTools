@@ -201,8 +201,8 @@ void CinematicCameraModule::onMenuRegistered() {
 
     ConfigSchemaBuilder schema;
     schema.defaultCategory("camera")
-        .category("camera", "Camera", "Cinematic camera activation and smoothing")
-        .category("bars", "Cinematic Bars", "可选电影黑边");
+        .category("camera", "镜头", "电影镜头激活与平滑")
+        .category("bars", "电影黑边", "可选电影黑边");
 
     auto node = [](std::string key, std::string title, std::string category, ConfigControlTypeV2 type) {
         ConfigNodeV2 value;
@@ -220,7 +220,7 @@ void CinematicCameraModule::onMenuRegistered() {
         schema.node(std::move(value));
     };
 
-    section("activation", "Activation", "camera");
+    section("activation", "激活", "camera");
     auto toggleMode = node("m_toggleMode", "切换（类Java）", "camera", ConfigControlTypeV2::Toggle);
     toggleMode.section = "activation";
     schema.node(std::move(toggleMode));
@@ -229,12 +229,12 @@ void CinematicCameraModule::onMenuRegistered() {
     keybindNode.section = "activation";
     schema.node(std::move(keybindNode));
 
-    section("smoothing", "Smoothing", "camera");
+    section("smoothing", "平滑", "camera");
     auto smoothing = node("m_smoothing", "启用平滑", "camera", ConfigControlTypeV2::Toggle);
     smoothing.section = "smoothing";
     schema.node(std::move(smoothing));
 
-    auto smoothness = node("m_smoothness", "Smoothing", "camera", ConfigControlTypeV2::SliderFloat);
+    auto smoothness = node("m_smoothness", "平滑", "camera", ConfigControlTypeV2::SliderFloat);
     smoothness.section = "smoothing";
     smoothness.minValue = "0";
     smoothness.maxValue = "10";
@@ -242,8 +242,8 @@ void CinematicCameraModule::onMenuRegistered() {
     smoothness.visibleWhen = {{"m_smoothing", ConfigConditionOpV2::Truthy, {}}};
     schema.node(std::move(smoothness));
 
-    section("letterbox", "Letterbox", "bars");
-    auto cinebars = node("m_cinebars", "Cinematic Bars", "bars", ConfigControlTypeV2::Toggle);
+    section("letterbox", "黑边", "bars");
+    auto cinebars = node("m_cinebars", "电影黑边", "bars", ConfigControlTypeV2::Toggle);
     cinebars.section = "letterbox";
     schema.node(std::move(cinebars));
 
@@ -255,7 +255,7 @@ void CinematicCameraModule::onMenuRegistered() {
     height.visibleWhen = {{"m_cinebars", ConfigConditionOpV2::Truthy, {}}};
     schema.node(std::move(height));
 
-    auto color = node("m_cinebarColor", "Cinematic Bar Color", "bars", ConfigControlTypeV2::Color);
+    auto color = node("m_cinebarColor", "电影黑边颜色", "bars", ConfigControlTypeV2::Color);
     color.section = "letterbox";
     color.defaultValue = "#FF000000";
     color.visibleWhen = {{"m_cinebars", ConfigConditionOpV2::Truthy, {}}};
