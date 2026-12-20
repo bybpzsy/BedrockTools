@@ -229,7 +229,7 @@ void installFastResume() {
 }
 
 NoDisconnectModule::NoDisconnectModule()
-    : Module("No Disconnect", "Avoids resource reloads when returning to menus or gameplay and keeps active sessions connected.") {}
+    : Module("No Disconnect", "返回菜单或游戏时避免资源重载，保持会话连接") {}
 
 void NoDisconnectModule::onInit() {
     if (initialized) return;
