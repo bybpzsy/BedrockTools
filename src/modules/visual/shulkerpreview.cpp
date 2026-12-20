@@ -666,7 +666,7 @@ bool loadSelectedShulker(ItemStackBase* stack) {
     clearCache(cacheIndex);
     void* userData = getStackUserData(stack);
     if (userData) {
-        auto* list = reinterpret_cast<ListTagLayout*>(getListTag(userData, "Items"));
+        auto* list = reinterpret_cast<ListTagLayout*>(getListTag(userData, "物品"));
         if (!list) list = reinterpret_cast<ListTagLayout*>(getListTag(userData, "items"));
         if (list) {
             int size = std::min(listSize(list), 256);
@@ -674,7 +674,7 @@ bool loadSelectedShulker(ItemStackBase* stack) {
                 void* tag = listAt(list, index);
                 if (!tag) continue;
                 int slotValue = 0;
-                if (!readIntTag(tag, "Slot", slotValue) && !readIntTag(tag, "slot", slotValue)) continue;
+                if (!readIntTag(tag, "槽位", slotValue) && !readIntTag(tag, "slot", slotValue)) continue;
                 if (slotValue < 0 || slotValue >= ShulkerSlotCount) continue;
                 ShulkerSlotCache& cache = shulkerCache[cacheIndex][slotValue];
                 if (cache.constructed) reinterpret_cast<NativeItemStack*>(cache.stack.data)->~NativeItemStack();
