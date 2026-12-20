@@ -6,7 +6,7 @@
 
 static SwingModifierModule* g_swingMod = nullptr;
 
-SwingModifierModule::SwingModifierModule() : Module("Swing Modifier", "Modify ur swing like flux swing and the speed(visually)") {
+SwingModifierModule::SwingModifierModule() : Module("Swing Modifier", "修改挥手动画与速度（仅视觉）") {
     m_patched = false;
     m_renderFirstPersonHooked = false;
     m_getModifiedSwingDurationHooked = false;
