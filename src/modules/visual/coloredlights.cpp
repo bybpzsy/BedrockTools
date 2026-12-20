@@ -22,7 +22,7 @@ bool parseBool(std::string_view value, bool fallback) {
 }
 
 ColoredLightsModule::ColoredLightsModule()
-    : Module("Colored Lights", "Colored block lighting without Vibrant Visuals.") {
+    : Module("Colored Lights", "无需生动视觉的彩色方块光照") {
     hideInHudEditor = true;
 }
 
