@@ -34,7 +34,7 @@ float calcTextWidth(const std::string& text, float size) {
 }
 
 WorldTimeModule::WorldTimeModule()
-    : Module("World Time", "Displays the world clock in 12-hour or 24-hour format.") {}
+    : Module("World Time", "以12或24小时制显示世界时间") {}
 
 WorldTimeModule::~WorldTimeModule() {
     bedrocktools::events::bus().unsubscribe(m_subscription);
