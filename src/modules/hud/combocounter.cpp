@@ -36,7 +36,7 @@ static float calcTextWidthCombo(const std::string& text, float size) {
 }
 
 ComboDisplay::ComboDisplay()
-    : Module("Combo Display", "Keeps track of consecutive hits.") {
+    : Module("Combo Display", "记录连续命中次数") {
     g_comboDisplay = this;
 }
 
