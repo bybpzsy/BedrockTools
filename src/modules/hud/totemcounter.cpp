@@ -47,7 +47,7 @@ std::uint32_t colorWithOpacity(const std::string& value, float opacity, std::uin
 }
 
 TotemCounterModule::TotemCounterModule()
-    : Module("Totem Counter", "Displays totems in the main inventory and offhand without double counting.") {}
+    : Module("Totem Counter", "主背包和副手显示图腾不重复计算") {}
 
 void TotemCounterModule::onInit() {
     bedrocktools::core::InventoryAccess::get().initialize();
