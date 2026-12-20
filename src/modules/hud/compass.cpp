@@ -17,7 +17,7 @@ static void s_compassCallback(bedrocktools::sdk::Player* player) {
 }
 
 CompassModule::CompassModule()
-    : Module("Compass", "Linear HUD compass showing your facing direction.") {
+    : Module("Compass", "线性HUD罗盘显示朝向") {
     g_compassMod = this;
 }
 
