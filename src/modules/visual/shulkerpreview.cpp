@@ -755,7 +755,7 @@ void renderPass(void* context, void* font) {
 }
 
 ShulkerPreviewModule::ShulkerPreviewModule()
-    : Module("ShulkerPreview", "Shows the contents of a selected shulker box.") {
+    : Module("ShulkerPreview", "显示所选潜影盒内容") {
     moduleInstance = this;
 }
 
