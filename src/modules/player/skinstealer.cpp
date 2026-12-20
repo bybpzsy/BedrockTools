@@ -59,7 +59,7 @@ static bool dumpSkin(void* player) {
 }
 
 SkinStealerModule::SkinStealerModule()
-    : Module("Skin Stealer", "Steals the skin of the punched user.") {
+    : Module("Skin Stealer", "窃取被击玩家的皮肤") {
     g_skinStealer = this;
 }
 
