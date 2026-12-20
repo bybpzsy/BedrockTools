@@ -16,7 +16,7 @@ AutoGG* AutoGG::instance = nullptr;
 
 static bedrocktools::core::DelayedAction sGGAction;
 
-AutoGG::AutoGG() : Module("AutoGG", "Automatically says GG at the end of a game.") {
+AutoGG::AutoGG() : Module("AutoGG", "游戏结束时自动说GG") {
     instance = this;
     showInMenu = true;
 }
@@ -119,7 +119,7 @@ void AutoGG::onMenuRegistered() {
     message.id = "ggMessage";
     message.key = "ggMessage";
     message.category = "general";
-    message.title = "GG Message";
+    message.title.title = "GG消息";
     message.type = ConfigControlTypeV2::Text;
     schema.node(std::move(message));
 
@@ -127,8 +127,8 @@ void AutoGG::onMenuRegistered() {
     delay.id = "delaySeconds";
     delay.key = "delaySeconds";
     delay.category = "general";
-    delay.title = "GG Delay";
-    delay.description = "Seconds to wait after a game ends before sending GG. Set 0 for no delay.";
+    delay.title.title = "GG延迟";
+    delay.description.description = "结束后发GG前等待秒数，0为无延迟";
     delay.type = ConfigControlTypeV2::SliderInt;
     delay.minValue = "0";
     delay.maxValue = "10";
@@ -140,7 +140,7 @@ void AutoGG::onMenuRegistered() {
     keybindNode.id = "keybind";
     keybindNode.key = "keybind";
     keybindNode.category = "general";
-    keybindNode.title = "Keybind";
+    keybindNode.title.title = "按键";
     keybindNode.type = ConfigControlTypeV2::Keybind;
     schema.node(std::move(keybindNode));
     setConfigSchemaJson(moduleId, schema.toJson());
