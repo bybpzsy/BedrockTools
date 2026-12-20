@@ -41,7 +41,7 @@ static bool checkMatchEnd(std::string_view text, bool title) {
     if (text.empty()) return false;
     const std::string message = packets::stripColorCodes(text);
     static constexpr std::array endings{
-        "You won the game!", "You lost the game!", "You Win!", "Game Over!", "Game OVER!",
+        "You won the game!", "你输了！", "You Win!", "Game Over!", "Game OVER!",
         "Finished", "Out of Time!"
     };
     if (std::any_of(endings.begin(), endings.end(), [&](std::string_view ending) {
@@ -51,7 +51,7 @@ static bool checkMatchEnd(std::string_view text, bool title) {
         static const std::regex galaxite(R"(Is The (Chronos|Rush) Champions?!)", std::regex::optimize);
         return message == "   " || message == "You died!" || message == "You're spectating the show!" ||
                message.find("Team won the game!") != std::string::npos ||
-               message.find("Hiders Win") != std::string::npos || message.find("Seekers Win") != std::string::npos ||
+               message.find("躲方胜") != std::string::npos || message.find("Seekers Win") != std::string::npos ||
                std::regex_search(message, galaxite);
     }
     return message == "You are out of lives!" || message.ends_with(" won the game!");
@@ -119,7 +119,7 @@ void AutoGG::onMenuRegistered() {
     message.id = "ggMessage";
     message.key = "ggMessage";
     message.category = "general";
-    message.title.title = "GG消息";
+    message.title = "GG消息";
     message.type = ConfigControlTypeV2::Text;
     schema.node(std::move(message));
 
@@ -127,8 +127,8 @@ void AutoGG::onMenuRegistered() {
     delay.id = "delaySeconds";
     delay.key = "delaySeconds";
     delay.category = "general";
-    delay.title.title = "GG延迟";
-    delay.description.description = "结束后发GG前等待秒数，0为无延迟";
+    delay.title = "GG延迟";
+    delay.description = "结束后发GG前等待秒数，0为无延迟";
     delay.type = ConfigControlTypeV2::SliderInt;
     delay.minValue = "0";
     delay.maxValue = "10";
@@ -140,7 +140,7 @@ void AutoGG::onMenuRegistered() {
     keybindNode.id = "keybind";
     keybindNode.key = "keybind";
     keybindNode.category = "general";
-    keybindNode.title.title = "按键";
+    keybindNode.title = "按键";
     keybindNode.type = ConfigControlTypeV2::Keybind;
     schema.node(std::move(keybindNode));
     setConfigSchemaJson(moduleId, schema.toJson());
