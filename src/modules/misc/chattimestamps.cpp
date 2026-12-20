@@ -130,7 +130,7 @@ void displayDevConsoleMessageHook(void* guiData, const std::string& messages) {
 ChatTimestampsModule::ChatTimestampsModule()
     : Module(
         "Chat Timestamps",
-        "Adds local timestamps to chat, client, localized, system, whisper, text-object, announcement, and developer-console messages."
+        "为聊天、客户端、系统、私聊、文本对象、公告、开发者控制台消息添加本地时间戳。"
     ) {
     g_chatTimestamps = this;
 }
