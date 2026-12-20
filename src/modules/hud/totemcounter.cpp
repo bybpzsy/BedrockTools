@@ -75,7 +75,7 @@ void TotemCounterModule::onFrame() {
         return;
     }
 
-    const std::string text = "Totems: " + std::to_string(count);
+    const std::string text = "图腾: " + std::to_string(count);
     const float size = std::clamp(m_size, 6.0f, 100.0f);
     const float boxWidth = textWidth(text, size) + 12.0f;
     const float boxHeight = size + 8.0f;
@@ -142,7 +142,7 @@ void TotemCounterModule::saveConfig(nlohmann::json& json) {
 void TotemCounterModule::onMenuRegistered() {
     using namespace pl::modmenu;
     ConfigSchemaBuilder schema;
-    schema.defaultCategory("display").category("display", "Display").category("appearance", "Appearance");
+    schema.defaultCategory("display").category("display", "显示").category("appearance", "外观");
     auto node = [](const char* key, const char* title, const char* category, ConfigControlTypeV2 type) {
         ConfigNodeV2 value;
         value.id = key;
@@ -152,22 +152,22 @@ void TotemCounterModule::onMenuRegistered() {
         value.type = type;
         return value;
     };
-    schema.node(node("m_showZero", "Show When Empty", "display", ConfigControlTypeV2::Toggle));
+    schema.node(node("m_showZero", "空时显示", "display", ConfigControlTypeV2::Toggle));
     schema.node(node("keybind", "按键", "display", ConfigControlTypeV2::Keybind));
-    auto size = node("m_size", "Text Size", "appearance", ConfigControlTypeV2::SliderFloat);
+    auto size = node("m_size", "文字大小", "appearance", ConfigControlTypeV2::SliderFloat);
     size.minValue = "6";
     size.maxValue = "100";
     size.step = "1";
     schema.node(std::move(size));
-    auto textColor = node("m_textColor", "Text Color", "appearance", ConfigControlTypeV2::Color);
+    auto textColor = node("m_textColor", "文字颜色", "appearance", ConfigControlTypeV2::Color);
     textColor.colorAlpha = false;
     schema.node(std::move(textColor));
-    schema.node(node("m_background", "Background", "appearance", ConfigControlTypeV2::Toggle));
+    schema.node(node("m_background", "背景", "appearance", ConfigControlTypeV2::Toggle));
     auto backgroundColor = node("m_backgroundColor", "背景色", "appearance", ConfigControlTypeV2::Color);
     backgroundColor.colorAlpha = false;
     backgroundColor.visibleWhen = {{"m_background", ConfigConditionOpV2::Truthy, {}}};
     schema.node(std::move(backgroundColor));
-    auto opacity = node("m_backgroundOpacity", "Background Opacity", "appearance", ConfigControlTypeV2::SliderFloat);
+    auto opacity = node("m_backgroundOpacity", "背景不透明度", "appearance", ConfigControlTypeV2::SliderFloat);
     opacity.minValue = "0";
     opacity.maxValue = "1";
     opacity.step = "0.01";
