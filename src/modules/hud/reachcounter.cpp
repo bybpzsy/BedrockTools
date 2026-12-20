@@ -58,7 +58,7 @@ static float calcTextWidth(const std::string& text, float size) {
 
 
 ReachCounterModule::ReachCounterModule()
-    : Module("Reach Counter", "Displays your attack reach distance on screen.") {
+    : Module("Reach Counter", "屏幕显示攻击距离") {
     g_reachCounterMod = this;
 }
 
