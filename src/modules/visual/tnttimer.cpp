@@ -272,7 +272,7 @@ void primedTntNormalTickHook(void* actor) {
 }
 
 TntTimerModule::TntTimerModule()
-    : Module("TNT Timer", "Shows a live fuse countdown above every primed TNT without requiring hover") {
+    : Module("TNT Timer", "每个点燃TNT上方显示引信倒计时，无需悬停") {
     g_tntTimer = this;
 }
 
