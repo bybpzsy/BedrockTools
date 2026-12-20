@@ -3,7 +3,7 @@
 #include <bedrocktools/sdk/Memory.hpp>
 #include <bedrocktools/sdk/Offsets.hpp>
 
-ThirdPersonNametagModule::ThirdPersonNametagModule() : Module("Third Person Nametag", "Shows your own nametag in third person view.") {
+ThirdPersonNametagModule::ThirdPersonNametagModule() : Module("Third Person Nametag", "第三人称显示自己的名牌") {
     m_patched = false;
     m_patchTarget = nullptr;
 }
