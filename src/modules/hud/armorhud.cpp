@@ -403,7 +403,7 @@ void ArmorHudModule::onMenuRegistered() {
     auto durability = node("durability_slots", "Show Durability For", "durability", ConfigControlTypeV2::ToggleGroup);
     durability.key.clear();
     durability.section = "durability_items";
-    durability.description = "Labels appear for enabled items that have durability.";
+    durability.description.description = "为有耐久的已启用物品显示标签";
     durability.choiceStyle = ConfigChoiceStyleV2::Chips;
     for (const auto& slot : slots) {
         const std::string key = std::string(slot.key) + "Durability";
@@ -415,7 +415,7 @@ void ArmorHudModule::onMenuRegistered() {
     auto contents = node("durability_fields", "Display Values", "durability", ConfigControlTypeV2::ToggleGroup);
     contents.key.clear();
     contents.section = "durability_contents";
-    contents.description = "Remaining and maximum combine as remaining / maximum. Percentage shows durability remaining.";
+    contents.description.description = "剩余与最大值显示为剩余/最大，百分比显示耐久";
     contents.choiceStyle = ConfigChoiceStyleV2::Checklist;
     contents.options = {
         {"damage", "Damage Taken", {}, "m_showDamage"},
@@ -442,7 +442,7 @@ void ArmorHudModule::onMenuRegistered() {
 
     auto help = node("editor_help", "Move Items In The HUD Editor", "editor", ConfigControlTypeV2::Info);
     help.key.clear();
-    help.description = "Open the HUD Editor to drag each item separately. Existing positions are preserved.";
+    help.description.description = "打开HUD编辑器分别拖动每项，保留现有位置";
     schema.node(std::move(help));
     section("snapping", "Snapping", "editor");
     auto snapping = node("snap_targets", "Snap To", "editor", ConfigControlTypeV2::ToggleGroup);
