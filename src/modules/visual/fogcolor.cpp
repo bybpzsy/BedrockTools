@@ -60,7 +60,7 @@ void FogColorModule::applyColorsToPointers(float* r_ptr, float* g_ptr, float* b_
 }
 
 
-FogColorModule::FogColorModule() : Module("Fog Color", "Changes the world fog/clear color to a custom color.") {
+FogColorModule::FogColorModule() : Module("Fog Color", "将世界雾/天空颜色改为自定义颜色。") {
     m_colorHex = 0xFFFF0000;
     m_patched = false;
     m_patchTarget = nullptr;
