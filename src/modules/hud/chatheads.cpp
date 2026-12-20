@@ -480,7 +480,8 @@ extern "C" void chatHeadsPlayerListReadHook() {}
 #endif
 
 ChatHeadsModule::ChatHeadsModule()
-    : Module("Chat Heads", "聊天旁原生显示玩家头像") {
+    : Module("Chat Heads",
+             "聊天旁原生显示玩家头像") {
   g_chatHeads = this;
   hideInHudEditor = true;
 }
