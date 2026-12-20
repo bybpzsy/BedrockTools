@@ -621,8 +621,8 @@ std::string mapStatusText(const bedrocktools::hive::MapSnapshot& snapshot) {
         return snapshot.error;
     }
     if (snapshot.maps.empty()) return "无地图数据";
-    if (snapshot.stale) return "Showing cached map data. Refresh to check for updates.";
-    return "Loaded " + std::to_string(snapshot.maps.size()) + " maps from Hive.";
+    if (snapshot.stale) return "显示的是缓存地图数据。刷新以检查更新。";
+    return "已加载 " + std::to_string(snapshot.maps.size()) + " 张来自 Hive 的地图。";
 }
 
 std::vector<pl::modmenu::ConfigOptionV2> gameOptions() {
@@ -676,7 +676,7 @@ void installModalHook() {
 }
 
 HiveUtilsModule::HiveUtilsModule()
-    : Module("Hive Utils", "Hive utilities for requeueing, role skipping, chat cleanup, invites, custom servers, map voting and map avoidance.") {
+    : Module("Hive Utils", "Hive 工具：重排、跳过身份、清理聊天、邀请、自定义服务器、地图投票与地图回避。") {
     instance = this;
     showInMenu = true;
 }
@@ -859,13 +859,13 @@ void HiveUtilsModule::publishMenuSchema() {
     using namespace pl::modmenu;
     ConfigSchemaBuilder schema;
     schema.defaultCategory("requeue")
-        .category("requeue", "Requeue", "自动重排行为与快捷键")
-        .category("roles", "Roles", "Skip games when you receive selected Hive roles")
-        .category("maps", "Maps", "Automatic map voting and map avoidance")
-        .category("chat", "Chat", "Choose which Hive messages to hide")
+        .category("requeue", "重排", "自动重排行为与快捷键")
+        .category("roles", "Roles", "收到选定的 Hive 角色时跳过对局")
+        .category("maps", "地图", "自动地图投票与地图回避")
+        .category("chat", "聊天", "选择要隐藏的 Hive 消息")
         .category("social", "Social", "自动好友与组队操作")
-        .category("custom", "Custom Server", "自定义服务器码便捷选项")
-        .category("advanced", "Advanced", "Compatibility, raw rules and map cache tools");
+        .category("custom", "自定义服务器", "自定义服务器码便捷选项")
+        .category("advanced", "高级", "兼容性、原始规则与地图缓存工具");
 
     auto add = [&](ConfigNodeV2 node) {
         schema.node(std::move(node));
@@ -895,8 +895,8 @@ void HiveUtilsModule::publishMenuSchema() {
         add(std::move(node));
     };
 
-    section("requeue_behavior", "requeue", "Automatic Requeue");
-    toggle("autoRequeue", "requeue", "requeue_behavior", "Auto Requeue", "Automatically find another match when a configured requeue condition is met.");
+    section("requeue_behavior", "requeue", "自动重排");
+    toggle("autoRequeue", "requeue", "requeue_behavior", "自动重排", "满足重排条件时自动寻找下一局。");
     {
         ConfigNodeV2 node;
         node.id = "requeueDelaySeconds";
@@ -922,9 +922,9 @@ void HiveUtilsModule::publishMenuSchema() {
         node.type = ConfigControlTypeV2::ToggleGroup;
         node.choiceStyle = ConfigChoiceStyleV2::Chips;
         node.options = {
-            {"solo", "Solo death / finish", {}, "autoRequeueSoloMode"},
-            {"team", "Team eliminated", {}, "autoRequeueTeamElimination"},
-            {"gameover", "Game over", {}, "autoRequeueGameOver"},
+            {"solo", "单人死亡/结束", {}, "autoRequeueSoloMode"},
+            {"team", "队伍淘汰", {}, "autoRequeueTeamElimination"},
+            {"gameover", "游戏结束", {}, "autoRequeueGameOver"},
         };
         node.visibleWhen = visible("autoRequeue");
         add(std::move(node));
@@ -936,7 +936,7 @@ void HiveUtilsModule::publishMenuSchema() {
         node.category = "requeue";
         node.section = "requeue_behavior";
         node.title = "返回大厅";
-        node.description = "Use /hub instead of /q when a requeue condition is triggered.";
+        node.description = "触发重排条件时用 /hub 代替 /q。";
         node.type = ConfigControlTypeV2::Toggle;
         node.visibleWhen = visible("autoRequeue");
         add(std::move(node));
@@ -965,9 +965,9 @@ void HiveUtilsModule::publishMenuSchema() {
         node.type = ConfigControlTypeV2::ToggleGroup;
         node.choiceStyle = ConfigChoiceStyleV2::Chips;
         node.options = {
-            {"murderer", "Murderer", {}, "roleMurderer"},
-            {"sheriff", "Sheriff", {}, "roleSheriff"},
-            {"innocent", "Innocent", {}, "roleInnocent"},
+            {"murderer", "凶手", {}, "roleMurderer"},
+            {"sheriff", "警长", {}, "roleSheriff"},
+            {"innocent", "平民", {}, "roleInnocent"},
         };
         add(std::move(node));
     }
@@ -981,8 +981,8 @@ void HiveUtilsModule::publishMenuSchema() {
         node.type = ConfigControlTypeV2::ToggleGroup;
         node.choiceStyle = ConfigChoiceStyleV2::Chips;
         node.options = {
-            {"hider", "Hider", {}, "roleHider"},
-            {"seeker", "Seeker", {}, "roleSeeker"},
+            {"hider", "躲藏者", {}, "roleHider"},
+            {"seeker", "寻找者", {}, "roleSeeker"},
         };
         add(std::move(node));
     }
@@ -996,12 +996,12 @@ void HiveUtilsModule::publishMenuSchema() {
         node.type = ConfigControlTypeV2::ToggleGroup;
         node.choiceStyle = ConfigChoiceStyleV2::Chips;
         node.options = {
-            {"death", "Death", {}, "roleDeath"},
-            {"runner", "Runner", {}, "roleRunner"},
+            {"death", "死亡", {}, "roleDeath"},
+            {"runner", "跑者", {}, "roleRunner"},
         };
         add(std::move(node));
     }
-    toggle("deathCountEnabled", "roles", "deathrun_roles", "Death Limit", "Requeue after dying the configured number of times in DeathRun.");
+    toggle("deathCountEnabled", "roles", "deathrun_roles", "死亡次数上限", "在 DeathRun 中死亡达到设定次数后重排。");
     {
         ConfigNodeV2 node;
         node.id = "deathCountLimit";
@@ -1018,8 +1018,8 @@ void HiveUtilsModule::publishMenuSchema() {
         add(std::move(node));
     }
 
-    section("map_vote", "maps", "Auto Map Vote", "Select maps visually. Preferred maps are tried from top to bottom.");
-    toggle("autoMapVote", "maps", "map_vote", "Auto Map Vote", "自动投票给Hive投票中优先级最高的偏好地图");
+    section("map_vote", "maps", "自动地图投票", "可视化选择地图。偏好地图按从上到下顺序尝试。");
+    toggle("autoMapVote", "maps", "map_vote", "自动地图投票", "自动投票给Hive投票中优先级最高的偏好地图");
     {
         ConfigNodeV2 node;
         node.id = "uiMapVoteGame";
@@ -1090,7 +1090,7 @@ void HiveUtilsModule::publishMenuSchema() {
         node.visibleWhen = visible("autoMapVote");
         add(std::move(node));
     }
-    toggle("announceVote", "maps", "map_vote", "Announce Vote", "投票地图后发送聊天消息");
+    toggle("announceVote", "maps", "map_vote", "公布投票", "投票地图后发送聊天消息");
     {
         ConfigNodeV2 node;
         node.id = "announceVoteMessage";
@@ -1098,16 +1098,16 @@ void HiveUtilsModule::publishMenuSchema() {
         node.category = "maps";
         node.section = "map_vote";
         node.title = "公告消息";
-        node.description = "Use {map} where the selected map name should appear.";
+        node.description = "用 {map} 代表所选地图的名字。";
         node.type = ConfigControlTypeV2::Text;
-        node.placeholder = "@here vote for {map}!";
+        node.placeholder = "@here 投票给 {map}！";
         node.maxLength = 128;
         node.visibleWhen = visible("announceVote");
         add(std::move(node));
     }
 
-    section("map_avoid", "maps", "Map Avoider", "Choose maps that should trigger a new queue when they win the vote.");
-    toggle("mapAvoider", "maps", "map_avoid", "Map Avoider", "指定地图获胜时自动换局");
+    section("map_avoid", "maps", "地图回避器", "选择投票胜出时应重新排队的回避地图。");
+    toggle("mapAvoider", "maps", "map_avoid", "地图回避器", "指定地图获胜时自动换局");
     {
         ConfigNodeV2 node;
         node.id = "uiMapAvoidGame";
@@ -1178,7 +1178,7 @@ void HiveUtilsModule::publishMenuSchema() {
         add(std::move(node));
     }
 
-    section("chat_filters", "chat", "Messages To Hide");
+    section("chat_filters", "chat", "要隐藏的消息");
     {
         ConfigNodeV2 node;
         node.id = "chat_filter_group";
@@ -1189,25 +1189,25 @@ void HiveUtilsModule::publishMenuSchema() {
         node.type = ConfigControlTypeV2::ToggleGroup;
         node.choiceStyle = ConfigChoiceStyleV2::Checklist;
         node.options = {
-            {"promo", "Promo / info", {}, "hidePromoMessages"},
+            {"promo", "推广/信息", {}, "hidePromoMessages"},
             {"unlocks", "未用储物柜解锁", {}, "hideUnusedUnlocks"},
             {"joined", "玩家加入", {}, "hidePlayerJoined"},
-            {"unranked", "Unranked player chat", {}, "hideUnrankedPlayerMessages"},
-            {"hiveplus", "Hive+ chat", {}, "hideHivePlusMessages"},
-            {"noteaming", "No teaming warning", {}, "hideNoTeaming"},
+            {"unranked", "无排名玩家聊天", {}, "hideUnrankedPlayerMessages"},
+            {"hiveplus", "Hive+ 聊天", {}, "hideHivePlusMessages"},
+            {"noteaming", "禁止组队警告", {}, "hideNoTeaming"},
         };
         add(std::move(node));
     }
 
-    section("connection_details", "chat", "Connection Details");
+    section("connection_details", "chat", "连接详情");
     toggle("showConnectionMessages", "chat", "connection_details", "显示连接详情",
         "显示自动检测返回的服务器名和IP");
 
     section("social_accept", "social", "自动收");
-    toggle("autoAcceptFriend", "social", "social_accept", "Friend Requests", "自动接受Hive好友请求");
-    toggle("autoAcceptParty", "social", "social_accept", "Party Invites", "自动接受Hive组队邀请");
+    toggle("autoAcceptFriend", "social", "social_accept", "好友请求", "自动接受Hive好友请求");
+    toggle("autoAcceptParty", "social", "social_accept", "组队邀请", "自动接受Hive组队邀请");
 
-    section("custom_code", "custom", "Join Code");
+    section("custom_code", "custom", "房间码");
     toggle("copyCustomServerCode", "custom", "custom_code", "复制码", "Hive显示自定义服务器码时自动复制");
     {
         ConfigNodeV2 node;
@@ -1215,14 +1215,14 @@ void HiveUtilsModule::publishMenuSchema() {
         node.key = "copyCustomServerCodeIncludeCommand";
         node.category = "custom";
         node.section = "custom_code";
-        node.title = "Include /cs Command";
-        node.description = "Copy /cs CODE instead of only the join code.";
+        node.title = "包含 /cs 命令";
+        node.description = "复制 /cs 代码而非仅房间码。";
         node.type = ConfigControlTypeV2::Toggle;
         node.visibleWhen = visible("copyCustomServerCode");
         add(std::move(node));
     }
 
-    section("advanced_rules", "advanced", "Raw Map Rules", "这些字段仅用于兼容或手动恢复，常规设置请用地图分类");
+    section("advanced_rules", "advanced", "原始地图规则", "这些字段仅用于兼容或手动恢复，常规设置请用地图分类");
     {
         ConfigNodeV2 node;
         node.id = "autoMapVoteRules";
@@ -1230,7 +1230,7 @@ void HiveUtilsModule::publishMenuSchema() {
         node.category = "advanced";
         node.section = "advanced_rules";
         node.title = "自动投票规则";
-        node.description = "Legacy GAME=Map A|Map B format.";
+        node.description = "旧式 GAME=地图A|地图B 格式。";
         node.type = ConfigControlTypeV2::MultilineText;
         node.currentValue = voteRules;
         node.advanced = true;
@@ -1243,20 +1243,20 @@ void HiveUtilsModule::publishMenuSchema() {
         node.category = "advanced";
         node.section = "advanced_rules";
         node.title = "地图避开规则";
-        node.description = "Legacy GAME=Map A|Map B format.";
+        node.description = "旧式 GAME=地图A|地图B 格式。";
         node.type = ConfigControlTypeV2::MultilineText;
         node.currentValue = avoidRules;
         node.advanced = true;
         add(std::move(node));
     }
-    section("advanced_cache", "advanced", "Map Cache");
+    section("advanced_cache", "advanced", "地图缓存");
     {
         ConfigNodeV2 node;
         node.id = "cache_status";
         node.category = "advanced";
         node.section = "advanced_cache";
         node.title = "当前缓存";
-        node.description = "Vote: " + mapStatusText(voteSnapshot) + " Avoider: " + mapStatusText(avoidSnapshot);
+        node.description = "投票: " + mapStatusText(voteSnapshot) + " 回避: " + mapStatusText(avoidSnapshot);
         node.type = ConfigControlTypeV2::Info;
         add(std::move(node));
     }
