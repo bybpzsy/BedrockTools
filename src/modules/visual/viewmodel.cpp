@@ -518,7 +518,7 @@ static void _actorRenderDispatcherRender_hook(
 }
 
 ViewModelModule::ViewModelModule()
-    : Module("View Model", "Advanced main-hand and offhand position, rotation, scale, hand swap and item FOV controls.") {
+    : Module("View Model", "高级主手/副手位置、旋转、缩放、换手与物品视野控制。") {
     g_viewModelMod = this;
 }
 
