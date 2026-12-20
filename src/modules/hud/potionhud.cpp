@@ -523,7 +523,7 @@ void PotionHudModule::onMenuRegistered() {
 
     auto help = node("editor_help", "Move PotionHUD In The HUD Editor", "editor", ConfigControlTypeV2::Info);
     help.key.clear();
-    help.description = "The editor moves the whole active-effect stack as one HUD element.";
+    help.description.description = "编辑器将整个药效组作为一个HUD元素移动";
     schema.node(std::move(help));
     section("snapping", "Snapping", "editor");
     auto snapping = node("snap_targets", "Snap To", "editor", ConfigControlTypeV2::ToggleGroup);
