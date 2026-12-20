@@ -16,7 +16,7 @@ static float calcTextWidth(const std::string& text, float size) {
 }
 
 PingCounterModule::PingCounterModule()
-    : Module("Ping Counter", "Displays the server ping on screen.") {}
+    : Module("Ping Counter", "屏幕显示服务器延迟") {}
 
 void PingCounterModule::onInit() {
     bedrocktools::sdk::connectionLatency::initialize();
