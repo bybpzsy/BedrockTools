@@ -6,7 +6,7 @@
 static constexpr size_t FULLBRIGHT_PATCH_SIZE = 12;
 
 FullbrightModule::FullbrightModule()
-    : Module("Fullbright", "Removes darkness by setting the game's light level to maximum everywhere") {}
+    : Module("Fullbright", "设置全局光照为最大以消除黑暗") {}
 
 void FullbrightModule::onInit() {
     if (m_patchTarget) return;
