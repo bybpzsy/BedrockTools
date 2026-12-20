@@ -215,7 +215,7 @@ static void renderWorldOverlay(void* _this, void* screenContext) {
 }
 
 HitboxModule::HitboxModule()
-    : Module("Hitbox", "Displays hitboxes of entities.") {
+    : Module("Hitbox", "显示实体碰撞箱") {
 
     showInMenu = true;
 
