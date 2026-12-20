@@ -597,7 +597,10 @@ bedrocktools::hooks::Handle installHook(bedrocktools::memory::SignatureId id, vo
 }
 
 ConnectedGlassModule::ConnectedGlassModule()
-    : Module("Connected Glass", "用可配置边框颜色连接玻璃与玻璃板") {
+    : Module(
+          "Connected Glass",
+          "用可配置边框颜色连接玻璃与玻璃板"
+      ) {
 }
 
 ConnectedGlassModule::~ConnectedGlassModule() {
