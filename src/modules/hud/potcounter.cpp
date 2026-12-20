@@ -153,7 +153,7 @@ void PotCounterModule::onMenuRegistered() {
         return value;
     };
     schema.node(node("m_showZero", "Show When Empty", "display", ConfigControlTypeV2::Toggle));
-    schema.node(node("keybind", "Keybind", "display", ConfigControlTypeV2::Keybind));
+    schema.node(node("keybind", "按键", "display", ConfigControlTypeV2::Keybind));
     auto size = node("m_size", "Text Size", "appearance", ConfigControlTypeV2::SliderFloat);
     size.minValue = "6";
     size.maxValue = "100";
@@ -163,7 +163,7 @@ void PotCounterModule::onMenuRegistered() {
     textColor.colorAlpha = false;
     schema.node(std::move(textColor));
     schema.node(node("m_background", "Background", "appearance", ConfigControlTypeV2::Toggle));
-    auto backgroundColor = node("m_backgroundColor", "Background Color", "appearance", ConfigControlTypeV2::Color);
+    auto backgroundColor = node("m_backgroundColor", "背景色", "appearance", ConfigControlTypeV2::Color);
     backgroundColor.colorAlpha = false;
     backgroundColor.visibleWhen = {{"m_background", ConfigConditionOpV2::Truthy, {}}};
     schema.node(std::move(backgroundColor));
