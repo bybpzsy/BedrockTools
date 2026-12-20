@@ -131,7 +131,7 @@ static void tablistTickCallback(void* localPlayer) {
     if (instance && instance->enabled) instance->onLocalPlayerTick(localPlayer);
 }
 
-TablistModule::TablistModule() : Module("Tablist", "Displays the loaded player list on screen") {
+TablistModule::TablistModule() : Module("Tablist", "屏幕显示已加载的玩家列表") {
     s_instance = this;
     hideInHudEditor = true;
     isHudModule = false;
