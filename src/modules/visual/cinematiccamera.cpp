@@ -202,7 +202,7 @@ void CinematicCameraModule::onMenuRegistered() {
     ConfigSchemaBuilder schema;
     schema.defaultCategory("camera")
         .category("camera", "Camera", "Cinematic camera activation and smoothing")
-        .category("bars", "Cinematic Bars", "Optional letterbox bars for cinematic framing");
+        .category("bars", "Cinematic Bars", "可选电影黑边");
 
     auto node = [](std::string key, std::string title, std::string category, ConfigControlTypeV2 type) {
         ConfigNodeV2 value;
@@ -221,16 +221,16 @@ void CinematicCameraModule::onMenuRegistered() {
     };
 
     section("activation", "Activation", "camera");
-    auto toggleMode = node("m_toggleMode", "Toggle (Java-like Behaviour)", "camera", ConfigControlTypeV2::Toggle);
+    auto toggleMode = node("m_toggleMode", "切换（类Java）", "camera", ConfigControlTypeV2::Toggle);
     toggleMode.section = "activation";
     schema.node(std::move(toggleMode));
 
-    auto keybindNode = node("keybind", "Keybind", "camera", ConfigControlTypeV2::Keybind);
+    auto keybindNode = node("keybind", "按键", "camera", ConfigControlTypeV2::Keybind);
     keybindNode.section = "activation";
     schema.node(std::move(keybindNode));
 
     section("smoothing", "Smoothing", "camera");
-    auto smoothing = node("m_smoothing", "Enable Smoothing", "camera", ConfigControlTypeV2::Toggle);
+    auto smoothing = node("m_smoothing", "启用平滑", "camera", ConfigControlTypeV2::Toggle);
     smoothing.section = "smoothing";
     schema.node(std::move(smoothing));
 
@@ -247,7 +247,7 @@ void CinematicCameraModule::onMenuRegistered() {
     cinebars.section = "letterbox";
     schema.node(std::move(cinebars));
 
-    auto height = node("m_cinebarHeight", "Cinematic Bar Height", "bars", ConfigControlTypeV2::SliderFloat);
+    auto height = node("m_cinebarHeight", "电影黑边高度", "bars", ConfigControlTypeV2::SliderFloat);
     height.section = "letterbox";
     height.minValue = "0";
     height.maxValue = "0.8";
