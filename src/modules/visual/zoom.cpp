@@ -89,7 +89,7 @@ static bool _getHideItemInHand_hook(void* _this) {
 }
 
 ZoomModule::ZoomModule()
-    : Module("Zoom", "Smoothly zooms your camera like OptiFine.") {
+    : Module("Zoom", "像OptiFine一样平滑缩放视角") {
     this->keybind = 0;
     g_zoomMod = this;
 }
