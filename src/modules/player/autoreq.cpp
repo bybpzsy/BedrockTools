@@ -16,7 +16,7 @@ static std::string sCurrentTeamColor = "";
 static std::string sCurrentGameMode = "";
 static bool sListenForServer = false;
 
-AutoReQ::AutoReQ() : Module("AutoReQ", "Automatically requeues for the next game on Hive.") {
+AutoReQ::AutoReQ() : Module("AutoReQ", "在Hive自动重排下一局") {
     instance = this;
     showInMenu = true;
 }
