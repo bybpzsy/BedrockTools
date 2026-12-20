@@ -22,7 +22,7 @@ static float calcTextWidth(const std::string& text, float size) {
 }
 
 SpeedDisplayModule::SpeedDisplayModule()
-    : Module("Speed Display", "Displays your speed in m/s.") {
+    : Module("Speed Display", "以米每秒显示速度") {
     m_currentSpeed = 0.0f;
     m_use3D = false;
     m_firstTick = true;
