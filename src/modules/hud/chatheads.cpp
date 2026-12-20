@@ -481,7 +481,7 @@ extern "C" void chatHeadsPlayerListReadHook() {}
 
 ChatHeadsModule::ChatHeadsModule()
     : Module("Chat Heads",
-             "Shows player heads next to chat messages natively.") {
+             "聊天旁原生显示玩家头像") {
   g_chatHeads = this;
   hideInHudEditor = true;
 }
