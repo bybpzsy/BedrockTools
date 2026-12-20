@@ -79,7 +79,7 @@ static void s_normalTickCallback(void* player) {
 }
 
 KeystrokesModule::KeystrokesModule()
-    : Module("Keystrokes", "Shows key presses and mouse CPS on screen.") {
+    : Module("Keystrokes", "屏幕显示按键与鼠标CPS") {
     g_keystrokesMod = this;
 }
 
