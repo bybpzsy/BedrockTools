@@ -47,7 +47,7 @@ std::uint32_t colorWithOpacity(const std::string& value, float opacity, std::uin
 }
 
 ArrowCounterModule::ArrowCounterModule()
-    : Module("Arrow Counter", "Displays arrows in the main inventory and offhand without double counting.") {}
+    : Module("Arrow Counter", "主背包和副手显示箭矢不重复计算") {}
 
 void ArrowCounterModule::onInit() {
     bedrocktools::core::InventoryAccess::get().initialize();
