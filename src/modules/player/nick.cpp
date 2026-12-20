@@ -181,7 +181,7 @@ static void nickTick(void* _this) {
 }
 
 NickModule::NickModule() 
-    : Module("Nick", "Change your name locally.") {
+    : Module("Nick", "在本地更改名字") {
     g_nickMod = this;
 }
 
