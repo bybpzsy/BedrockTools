@@ -338,10 +338,10 @@ void ArmorHudModule::onMenuRegistered() {
     using namespace pl::modmenu;
     ConfigSchemaBuilder schema;
     schema.defaultCategory("equipment")
-        .category("equipment", "Equipment", "Choose visible items and their sizes")
-        .category("durability", "Durability", "Choose which items show durability and what it contains")
+        .category("equipment", "Equipment", "选择可见物品及其尺寸")
+        .category("durability", "Durability", "选择显示耐久的物品及内容")
         .category("text", "Text", "Position and style of durability labels")
-        .category("editor", "HUD Editor", "Placement and snapping while editing the HUD");
+        .category("editor", "HUD Editor", "HUD编辑时的放置与吸附");
 
     auto node = [](std::string key, std::string title, std::string category, ConfigControlTypeV2 type) {
         ConfigNodeV2 value;
@@ -376,7 +376,7 @@ void ArmorHudModule::onMenuRegistered() {
         {"m_leggings", "Leggings"}, {"m_boots", "Boots"},
         {"m_offhand", "Offhand"}, {"m_mainhand", "Main Hand"}
     };
-    section("visible_items", "Visible Items", "equipment");
+    section("visible_items", "可见物品", "equipment");
     auto equipment = node("equipment_slots", "Show Items", "equipment", ConfigControlTypeV2::ToggleGroup);
     equipment.key.clear();
     equipment.section = "visible_items";
@@ -395,15 +395,15 @@ void ArmorHudModule::onMenuRegistered() {
     hotbarBackground.defaultValue = "true";
     schema.node(std::move(hotbarBackground));
     section("activation", "Shortcut", "equipment");
-    auto keybind = node("keybind", "Toggle Keybind", "equipment", ConfigControlTypeV2::Keybind);
+    auto keybind = node("keybind", "切换按键", "equipment", ConfigControlTypeV2::Keybind);
     keybind.section = "activation";
     schema.node(std::move(keybind));
 
     section("durability_items", "Item Durability", "durability");
-    auto durability = node("durability_slots", "Show Durability For", "durability", ConfigControlTypeV2::ToggleGroup);
+    auto durability = node("durability_slots", "显示耐久", "durability", ConfigControlTypeV2::ToggleGroup);
     durability.key.clear();
     durability.section = "durability_items";
-    durability.description.description = "为有耐久的已启用物品显示标签";
+    durability.description = "为有耐久的已启用物品显示标签";
     durability.choiceStyle = ConfigChoiceStyleV2::Chips;
     for (const auto& slot : slots) {
         const std::string key = std::string(slot.key) + "Durability";
@@ -412,10 +412,10 @@ void ArmorHudModule::onMenuRegistered() {
     schema.node(std::move(durability));
 
     section("durability_contents", "Label Contents", "durability");
-    auto contents = node("durability_fields", "Display Values", "durability", ConfigControlTypeV2::ToggleGroup);
+    auto contents = node("durability_fields", "显示数值", "durability", ConfigControlTypeV2::ToggleGroup);
     contents.key.clear();
     contents.section = "durability_contents";
-    contents.description.description = "剩余与最大值显示为剩余/最大，百分比显示耐久";
+    contents.description = "Remaining and maximum combine as remaining / maximum. Percentage shows durability remaining.";
     contents.choiceStyle = ConfigChoiceStyleV2::Checklist;
     contents.options = {
         {"damage", "Damage Taken", {}, "m_showDamage"},
@@ -432,7 +432,7 @@ void ArmorHudModule::onMenuRegistered() {
     position.options = {{"0", "Right"}, {"1", "Left"}, {"2", "Below"}};
     position.defaultValue = "0";
     schema.node(std::move(position));
-    slider("m_durabilityTextGap", "Distance From Item", "text", "text_layout", "0", "100");
+    slider("m_durabilityTextGap", "距物品距离", "text", "text_layout", "0", "100");
     section("text_style", "Label Appearance", "text");
     slider("m_durabilityTextSize", "Text Size", "text", "text_style", "6", "100");
     auto color = node("m_textColor", "Text Color", "text", ConfigControlTypeV2::Color);
@@ -442,7 +442,7 @@ void ArmorHudModule::onMenuRegistered() {
 
     auto help = node("editor_help", "Move Items In The HUD Editor", "editor", ConfigControlTypeV2::Info);
     help.key.clear();
-    help.description.description = "打开HUD编辑器分别拖动每项，保留现有位置";
+    help.description = "打开HUD编辑器分别拖动每项，保留现有位置";
     schema.node(std::move(help));
     section("snapping", "Snapping", "editor");
     auto snapping = node("snap_targets", "Snap To", "editor", ConfigControlTypeV2::ToggleGroup);
@@ -452,12 +452,12 @@ void ArmorHudModule::onMenuRegistered() {
     snapping.options = {
         {"grid", "Grid", {}, "m_snapToGrid"},
         {"items", "Other Items", {}, "m_snapToElements"},
-        {"center", "Screen Center", {}, "m_snapToScreenCenter"}
+        {"center", "屏幕中心", {}, "m_snapToScreenCenter"}
     };
     schema.node(std::move(snapping));
     slider("m_gridSize", "Grid Size", "editor", "snapping", "1", "100", "m_snapToGrid");
     slider("m_gridGap", "Gap Between Items", "editor", "snapping", "0", "100", "m_snapToElements");
-    slider("m_snapThreshold", "Snap Distance", "editor", "snapping", "1", "100");
+    slider("m_snapThreshold", "吸附距离", "editor", "snapping", "1", "100");
 
     pl::modmenu::setConfigSchemaJson(moduleId, schema.toJson());
 }
