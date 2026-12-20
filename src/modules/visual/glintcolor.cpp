@@ -311,7 +311,7 @@ void setupShaderParametersGlintHook(
 }
 
 GlintColorModule::GlintColorModule()
-    : Module("Glint Color", "Customizes the color of the enchantment glint effect.") {
+    : Module("Glint Color", "自定义附魔光泽颜色") {
     g_glintColor = this;
 }
 
