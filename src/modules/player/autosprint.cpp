@@ -3,7 +3,7 @@
 #include <bedrocktools/sdk/input/MoveInput.hpp>
 
 AutoSprintModule::AutoSprintModule()
-    : Module("AutoSprint", "Holds Minecraft's native sprint input for you.") {}
+    : Module("AutoSprint", "为你保持原版疾跑输入") {}
 
 void AutoSprintModule::onInit() {
     bedrocktools::events::bus().subscribe<bedrocktools::events::LocalPlayerPreTickEvent>([this](auto& event) {
