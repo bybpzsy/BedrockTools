@@ -32,7 +32,7 @@ static void _setTime_hook(void* _this, int time) {
 }
 
 TimeChangerModule::TimeChangerModule() 
-    : Module("Time Changer", "Allows you to set a custom time.") {
+    : Module("Time Changer", "允许自定义时间") {
     m_customTime = 18000; 
     m_patched = false;
     m_patchTargetGetTime = nullptr;
