@@ -398,7 +398,7 @@ void PotionHudModule::onMenuRegistered() {
         .category("layout", "Layout", "Size, order, spacing, and text placement")
         .category("text", "Text", "Timer and label appearance")
         .category("colors", "Colors", "Normal, expiring, and shadow colors")
-        .category("editor", "HUD Editor", "Placement and snapping while editing the HUD");
+        .category("editor", "HUD Editor", "HUD编辑时的放置与吸附");
 
     auto node = [](std::string key, std::string title, std::string category, ConfigControlTypeV2 type) {
         ConfigNodeV2 value;
@@ -436,11 +436,11 @@ void PotionHudModule::onMenuRegistered() {
     title.section = "display";
     title.visibleWhen = {{"m_showText", ConfigConditionOpV2::Truthy, {}}};
     schema.node(std::move(title));
-    auto roman = node("m_useRoman", "Use Roman Numerals", "effects", ConfigControlTypeV2::Toggle);
+    auto roman = node("m_useRoman", "用罗马数字", "effects", ConfigControlTypeV2::Toggle);
     roman.section = "display";
     roman.visibleWhen = {{"m_showText", ConfigConditionOpV2::Truthy, {}}};
     schema.node(std::move(roman));
-    auto romanFull = node("m_useRomanFull", "Roman Numerals Above V", "effects", ConfigControlTypeV2::Toggle);
+    auto romanFull = node("m_useRomanFull", "V以上用罗马数字", "effects", ConfigControlTypeV2::Toggle);
     romanFull.section = "display";
     romanFull.visibleWhen = {
         {"m_showText", ConfigConditionOpV2::Truthy, {}},
@@ -448,7 +448,7 @@ void PotionHudModule::onMenuRegistered() {
     };
     schema.node(std::move(romanFull));
     section("activation", "Shortcut", "effects");
-    auto keybind = node("keybind", "Toggle Keybind", "effects", ConfigControlTypeV2::Keybind);
+    auto keybind = node("keybind", "切换按键", "effects", ConfigControlTypeV2::Keybind);
     keybind.section = "activation";
     schema.node(std::move(keybind));
 
@@ -467,7 +467,7 @@ void PotionHudModule::onMenuRegistered() {
     side.defaultValue = "0";
     side.visibleWhen = {{"m_showText", ConfigConditionOpV2::Truthy, {}}};
     schema.node(std::move(side));
-    auto textOffset = node("m_textOffsetX", "Distance From Icon", "layout", ConfigControlTypeV2::SliderFloat);
+    auto textOffset = node("m_textOffsetX", "距图标距离", "layout", ConfigControlTypeV2::SliderFloat);
     textOffset.section = "text_layout";
     textOffset.minValue = "0";
     textOffset.maxValue = "20";
@@ -501,18 +501,18 @@ void PotionHudModule::onMenuRegistered() {
     };
     schema.node(std::move(shadowOffset));
 
-    section("text_colors", "Text Colors", "colors");
+    section("text_colors", "字色", "colors");
     auto mainColor = node("m_mainColor", "Main Color", "colors", ConfigControlTypeV2::Color);
     mainColor.section = "text_colors";
     mainColor.defaultValue = "#FFFFFFFF";
     mainColor.visibleWhen = {{"m_showText", ConfigConditionOpV2::Truthy, {}}};
     schema.node(std::move(mainColor));
-    auto lowColor = node("m_lowColor", "Effect About To Expire", "colors", ConfigControlTypeV2::Color);
+    auto lowColor = node("m_lowColor", "效果即将结束", "colors", ConfigControlTypeV2::Color);
     lowColor.section = "text_colors";
     lowColor.defaultValue = "#FFFF4040";
     lowColor.visibleWhen = {{"m_showText", ConfigConditionOpV2::Truthy, {}}};
     schema.node(std::move(lowColor));
-    auto shadowColor = node("m_shadowColor", "Shadow Color", "colors", ConfigControlTypeV2::Color);
+    auto shadowColor = node("m_shadowColor", "阴影色", "colors", ConfigControlTypeV2::Color);
     shadowColor.section = "text_colors";
     shadowColor.defaultValue = "#8C000000";
     shadowColor.visibleWhen = {
@@ -521,9 +521,9 @@ void PotionHudModule::onMenuRegistered() {
     };
     schema.node(std::move(shadowColor));
 
-    auto help = node("editor_help", "Move PotionHUD In The HUD Editor", "editor", ConfigControlTypeV2::Info);
+    auto help = node("editor_help", "编辑器中移动药水HUD", "editor", ConfigControlTypeV2::Info);
     help.key.clear();
-    help.description = "The editor moves the whole active-effect stack as one HUD element.";
+    help.description = "编辑器将整个药效组作为一个HUD元素移动";
     schema.node(std::move(help));
     section("snapping", "Snapping", "editor");
     auto snapping = node("snap_targets", "Snap To", "editor", ConfigControlTypeV2::ToggleGroup);
@@ -533,12 +533,12 @@ void PotionHudModule::onMenuRegistered() {
     snapping.options = {
         {"grid", "Grid", {}, "m_snapToGrid", false, {}, false},
         {"elements", "Other Elements", {}, "m_snapToElements", false, {}, false},
-        {"center", "Screen Center", {}, "m_snapToScreenCenter", false, {}, false}
+        {"center", "屏幕中心", {}, "m_snapToScreenCenter", false, {}, false}
     };
     schema.node(std::move(snapping));
     slider("m_gridSize", "Grid Size", "editor", "snapping", "1", "100", "1", " px");
     slider("m_gridGap", "Gap Between Elements", "editor", "snapping", "0", "100", "1", " px");
-    slider("m_snapThreshold", "Snap Distance", "editor", "snapping", "1", "100", "1", " px");
+    slider("m_snapThreshold", "吸附距离", "editor", "snapping", "1", "100", "1", " px");
 
     pl::modmenu::setConfigSchemaJson(moduleId, schema.toJson());
 }
