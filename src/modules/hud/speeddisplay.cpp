@@ -22,7 +22,7 @@ static float calcTextWidth(const std::string& text, float size) {
 }
 
 SpeedDisplayModule::SpeedDisplayModule()
-    : Module("Speed Display", "Displays your speed in m/s.") {
+    : Module("Speed Display", "以米每秒显示速度。") {
     m_currentSpeed = 0.0f;
     m_use3D = false;
     m_firstTick = true;
@@ -82,7 +82,7 @@ void SpeedDisplayModule::onDisable() {
 void SpeedDisplayModule::onFrame() {
     if (!enabled) return;
 
-    std::string text = "Speed: " + std::to_string((int)m_currentSpeed) + " m/s";
+    std::string text = "速度: " + std::to_string((int)m_currentSpeed) + " 米/秒";
 
     std::vector<PLModMenu_DrawCommand> cmds;
     float boxW = calcTextWidth(text, m_size) + 12.0f;
