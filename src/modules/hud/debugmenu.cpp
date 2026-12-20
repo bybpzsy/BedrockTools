@@ -146,7 +146,7 @@ static void s_installLevelHooks(DebugMenuModule* mod) {
     }
 }
 
-DebugMenuModule::DebugMenuModule() : Module("Debug Menu", "Displays advanced debug info on screen") {
+DebugMenuModule::DebugMenuModule() : Module("Debug Menu", "屏幕显示高级调试信息") {
     g_debugMod = this;
     hideInHudEditor = true;
     m_showOverlay = true;
