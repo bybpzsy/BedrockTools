@@ -446,18 +446,18 @@ void KeystrokesModule::onFrame() {
         const float mouseWidth = (totalW - spacing) * 0.5f;
         const std::string leftText = std::to_string(leftCps) + " CPS";
         const std::string rightText = std::to_string(rightCps) + " CPS";
-        addKey(startX, currentY, mouseWidth, "LMB", leftText, m_lmbState);
-        addKey(startX + mouseWidth + spacing, currentY, mouseWidth, "RMB", rightText, m_rmbState);
+        addKey(startX, currentY, mouseWidth, "左键", leftText, m_lmbState);
+        addKey(startX + mouseWidth + spacing, currentY, mouseWidth, "右键", rightText, m_rmbState);
         currentY += keySize + spacing;
     }
 
     if (m_showJump) {
-        addKey(startX, currentY, totalW, "JUMP", "", m_jumpState);
+        addKey(startX, currentY, totalW, "跳跃", "", m_jumpState);
         currentY += keySize + spacing;
     }
 
     if (m_showSneak) {
-        addKey(startX, currentY, totalW, "SNEAK", "", m_sneakState);
+        addKey(startX, currentY, totalW, "潜行", "", m_sneakState);
     }
 
     submitDrawCommands(moduleId, cmds);
