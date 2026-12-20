@@ -22,7 +22,7 @@ static float calcTextWidth(const std::string& text, float size) {
 
 
 PlayerCoordsModule::PlayerCoordsModule()
-    : Module("Player Coords", "Displays your XYZ coordinates on screen.") {
+    : Module("Player Coords", "屏幕显示XYZ坐标") {
     m_currentPos = {0.f, 0.f, 0.f};
     g_coordsMod = this;
 }
