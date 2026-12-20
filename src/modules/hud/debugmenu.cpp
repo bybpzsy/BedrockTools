@@ -71,7 +71,7 @@ static void s_debugTickCallback(void* _this) {
                     if (biomeNamePtr && !biomeNamePtr->empty()) {
                         g_debugMod->m_biomeName = *biomeNamePtr;
                     } else {
-                        g_debugMod->m_biomeName = "Unknown";
+                        g_debugMod->m_biomeName = "未知";
                     }
                 }
             }
@@ -440,7 +440,7 @@ void DebugMenuModule::onFrame() {
         int bX = (int)std::floor(m_pos.x);
         int bY = (int)std::floor(m_pos.y);
         int bZ = (int)std::floor(m_pos.z);
-        snprintf(buf, sizeof(buf), "Block: %d %d %d", bX, bY, bZ);
+        snprintf(buf, sizeof(buf), "方块: %d %d %d", bX, bY, bZ);
         addLeft(buf);
 
         int cX = static_cast<int>(std::floor(m_pos.x / 16.0));
@@ -448,29 +448,29 @@ void DebugMenuModule::onFrame() {
         int relX = bX % 16; if(relX < 0) relX += 16;
         int relY = bY % 16; if(relY < 0) relY += 16;
         int relZ = bZ % 16; if(relZ < 0) relZ += 16;
-        snprintf(buf, sizeof(buf), "Chunk Relative: %d %d %d", relX, relY, relZ);
+        snprintf(buf, sizeof(buf), "区块偏移: %d %d %d", relX, relY, relZ);
         addLeft(buf);
         
-        snprintf(buf, sizeof(buf), "Chunk: %d %d", cX, cZ);
+        snprintf(buf, sizeof(buf), "区块: %d %d", cX, cZ);
         addLeft(buf);
 
         float bYaw = fmodf(m_yaw + 180.f, 360.f);
         if (bYaw < 0.f) bYaw += 360.f;
-        const char* facingName = "North";
-        if (bYaw >= 45.f && bYaw < 135.f) facingName = "East";
-        else if (bYaw >= 135.f && bYaw < 225.f) facingName = "South";
-        else if (bYaw >= 225.f && bYaw < 315.f) facingName = "West";
-        snprintf(buf, sizeof(buf), "Facing: %s (%.1f / %.1f)", facingName, m_yaw, m_pitch);
+        const char* facingName = "北";
+        if (bYaw >= 45.f && bYaw < 135.f) facingName = "东";
+        else if (bYaw >= 135.f && bYaw < 225.f) facingName = "南";
+        else if (bYaw >= 225.f && bYaw < 315.f) facingName = "西";
+        snprintf(buf, sizeof(buf), "朝向: %s (%.1f / %.1f)", facingName, m_yaw, m_pitch);
         addLeft(buf);
         
         uint32_t currentSeed = (cX * 0x1f1f1f1f) ^ cZ;
         std::mt19937 currMt(currentSeed);
         bool isSlime = (currMt() % 10 == 0);
         uint32_t slimeCol = isSlime ? 0xFF32FF32 : 0xFFFF5050;
-        addLeft(std::string("Slime Chunk: ") + (isSlime ? "YES" : "NO"), slimeCol);
+        addLeft(std::string("史莱姆区块: ") + (isSlime ? "是" : "NO"), slimeCol);
         addLeft("");
 
-        snprintf(buf, sizeof(buf), "Speed: %.2f blocks/s", m_speed);
+        snprintf(buf, sizeof(buf), "速度: %.2f 格/秒", m_speed);
         addLeft(buf);
         snprintf(buf, sizeof(buf), "Velocity: %.2f / %.2f / %.2f blocks/s", m_velocity.x, m_velocity.y, m_velocity.z);
         addLeft(buf);
@@ -486,7 +486,7 @@ void DebugMenuModule::onFrame() {
             int totalMinutes = ((dayTicks + 6000) % 24000) * 1440 / 24000;
             int worldHour = totalMinutes / 60;
             int worldMinute = totalMinutes % 60;
-            snprintf(buf, sizeof(buf), "World Time: %02d:%02d (%d ticks)", worldHour, worldMinute, dayTicks);
+            snprintf(buf, sizeof(buf), "世界时间: %02d:%02d (%d 刻)", worldHour, worldMinute, dayTicks);
             addLeft(buf);
         }
 
@@ -494,25 +494,25 @@ void DebugMenuModule::onFrame() {
         addRight(m_cachedDeviceName);
         addRight("CPU: " + m_cachedCpuName);
         addRight("ABI: " + m_cachedAbi);
-        snprintf(buf, sizeof(buf), "Memory: %lu MB / %lu MB", m_usedMemMb, m_totalMemMb);
+        snprintf(buf, sizeof(buf), "内存: %lu MB / %lu MB", m_usedMemMb, m_totalMemMb);
         addRight(buf);
-        addRight("Display: {DISPLAY_SIZE}");
-        addRight("Active Renderer: OpenGL ES");
+        addRight("显示: {DISPLAY_SIZE}");
+        addRight("当前渲染器: OpenGL ES");
         if (m_fps >= 0) {
             snprintf(buf, sizeof(buf), "FPS: %d", m_fps);
             addRight(buf);
-            snprintf(buf, sizeof(buf), "Frame Time: %.2f ms", m_frameTimeMs);
+            snprintf(buf, sizeof(buf), "帧时间: %.2f ms", m_frameTimeMs);
             addRight(buf);
         } else {
             addRight("FPS: --");
-            addRight("Frame Time: -- ms");
+            addRight("帧时间: -- ms");
         }
         addRight("");
 
         time_t t = time(nullptr);
         struct tm* tm_info = localtime(&t);
         char timeBuf[64];
-        strftime(timeBuf, sizeof(timeBuf), "Local Time: %I:%M %p", tm_info);
+        strftime(timeBuf, sizeof(timeBuf), "本地时间: %I:%M %p", tm_info);
         addRight(timeBuf);
         
         static auto startupTime = std::chrono::steady_clock::now();
@@ -522,7 +522,7 @@ void DebugMenuModule::onFrame() {
         long upS = uptime % 60;
         long upH = upM / 60;
         upM = upM % 60;
-        snprintf(buf, sizeof(buf), "Minecraft Uptime: %02ld:%02ld:%02ld", upH, upM, upS);
+        snprintf(buf, sizeof(buf), "MC 运行时长: %02ld:%02ld:%02ld", upH, upM, upS);
         addRight(buf);
 
         float leftY = 25.f;
