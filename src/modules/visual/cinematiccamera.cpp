@@ -33,7 +33,7 @@ void turnDeltaDetour(void* self, bedrocktools::sdk::Vec2* delta) {
 }
 
 CinematicCameraModule::CinematicCameraModule()
-    : Module("Cinematic Camera", "Smooth cinema-like camera movement with optional cinematic bars.") {
+    : Module("Cinematic Camera", "平滑电影镜头，可选黑边") {
     keybind = 0;
     moduleInstance = this;
 }
