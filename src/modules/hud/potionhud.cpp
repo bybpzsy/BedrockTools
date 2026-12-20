@@ -207,44 +207,44 @@ std::uint32_t parseColor(const std::string& value, std::uint32_t fallback) {
 
 std::string_view effectName(std::uint32_t id) {
     switch (static_cast<MobEffectType>(id)) {
-        case MobEffectType::Speed: return "Speed";
-        case MobEffectType::Slowness: return "Slowness";
-        case MobEffectType::Haste: return "Haste";
-        case MobEffectType::MiningFatigue: return "Mining Fatigue";
-        case MobEffectType::Strength: return "Strength";
-        case MobEffectType::InstantHealth: return "Instant Health";
-        case MobEffectType::InstantDamage: return "Instant Damage";
-        case MobEffectType::JumpBoost: return "Jump Boost";
-        case MobEffectType::Nausea: return "Nausea";
-        case MobEffectType::Regeneration: return "Regeneration";
-        case MobEffectType::Resistance: return "Resistance";
-        case MobEffectType::FireResistance: return "Fire Resistance";
-        case MobEffectType::WaterBreathing: return "Water Breathing";
-        case MobEffectType::Invisibility: return "Invisibility";
-        case MobEffectType::Blindness: return "Blindness";
-        case MobEffectType::NightVision: return "Night Vision";
-        case MobEffectType::Hunger: return "Hunger";
-        case MobEffectType::Weakness: return "Weakness";
-        case MobEffectType::Poison: return "Poison";
-        case MobEffectType::Wither: return "Wither";
-        case MobEffectType::HealthBoost: return "Health Boost";
-        case MobEffectType::Absorption: return "Absorption";
-        case MobEffectType::Saturation: return "Saturation";
-        case MobEffectType::Levitation: return "Levitation";
-        case MobEffectType::FatalPoison: return "Fatal Poison";
-        case MobEffectType::ConduitPower: return "Conduit Power";
-        case MobEffectType::SlowFalling: return "Slow Falling";
-        case MobEffectType::BadOmen: return "Bad Omen";
-        case MobEffectType::VillageHero: return "Village Hero";
-        case MobEffectType::Darkness: return "Darkness";
-        case MobEffectType::TrialOmen: return "Trial Omen";
-        case MobEffectType::WindCharged: return "Wind Charged";
-        case MobEffectType::Weaving: return "Weaving";
-        case MobEffectType::Oozing: return "Oozing";
-        case MobEffectType::Infested: return "Infested";
-        case MobEffectType::RaidOmen: return "Raid Omen";
-        case MobEffectType::BreathOfTheNautilus: return "Breath of the Nautilus";
-        default: return "Unknown Effect";
+        case MobEffectType::Speed: return "速度";
+        case MobEffectType::Slowness: return "缓慢";
+        case MobEffectType::Haste: return "急迫";
+        case MobEffectType::MiningFatigue: return "挖掘疲劳";
+        case MobEffectType::Strength: return "力量";
+        case MobEffectType::InstantHealth: return "瞬间治疗";
+        case MobEffectType::InstantDamage: return "瞬间伤害";
+        case MobEffectType::JumpBoost: return "跳跃提升";
+        case MobEffectType::Nausea: return "反胃";
+        case MobEffectType::Regeneration: return "生命恢复";
+        case MobEffectType::Resistance: return "抗性提升";
+        case MobEffectType::FireResistance: return "抗火";
+        case MobEffectType::WaterBreathing: return "水下呼吸";
+        case MobEffectType::Invisibility: return "隐身";
+        case MobEffectType::Blindness: return "失明";
+        case MobEffectType::NightVision: return "夜视";
+        case MobEffectType::Hunger: return "饥饿";
+        case MobEffectType::Weakness: return "虚弱";
+        case MobEffectType::Poison: return "中毒";
+        case MobEffectType::Wither: return "凋零";
+        case MobEffectType::HealthBoost: return "生命提升";
+        case MobEffectType::Absorption: return "伤害吸收";
+        case MobEffectType::Saturation: return "饱和";
+        case MobEffectType::Levitation: return "飘浮";
+        case MobEffectType::FatalPoison: return "致命中毒";
+        case MobEffectType::ConduitPower: return "潮涌能量";
+        case MobEffectType::SlowFalling: return "缓降";
+        case MobEffectType::BadOmen: return "不祥之兆";
+        case MobEffectType::VillageHero: return "村庄英雄";
+        case MobEffectType::Darkness: return "黑暗";
+        case MobEffectType::TrialOmen: return "试炼之兆";
+        case MobEffectType::WindCharged: return "蓄风";
+        case MobEffectType::Weaving: return "盘丝";
+        case MobEffectType::Oozing: return "渗浆";
+        case MobEffectType::Infested: return "寄生";
+        case MobEffectType::RaidOmen: return "袭击之兆";
+        case MobEffectType::BreathOfTheNautilus: return "鹦鹉螺之息";
+        default: return "未知效果";
     }
 }
 
@@ -358,7 +358,7 @@ void renderPass(void* context, void*) {
 }
 
 PotionHudModule::PotionHudModule()
-    : Module("PotionHUD", "Displays active potion effects with icons, names, amplifiers, and timers.") {
+    : Module("PotionHUD", "显示药效图标、名称、等级与倒计时。") {
     moduleInstance = this;
 }
 
@@ -394,11 +394,11 @@ void PotionHudModule::onMenuRegistered() {
     using namespace pl::modmenu;
     ConfigSchemaBuilder schema;
     schema.defaultCategory("effects")
-        .category("effects", "Effects", "Choose what PotionHUD displays")
-        .category("layout", "Layout", "Size, order, spacing, and text placement")
-        .category("text", "Text", "Timer and label appearance")
-        .category("colors", "Colors", "Normal, expiring, and shadow colors")
-        .category("editor", "HUD Editor", "HUD编辑时的放置与吸附");
+        .category("effects", "Effects", "选择 PotionHUD 显示的内容")
+        .category("layout", "Layout", "大小、顺序、间距与文字位置")
+        .category("text", "文本", "计时器与标签外观")
+        .category("colors", "颜色", "普通、将到期与阴影颜色")
+        .category("editor", "HUD 编辑器", "HUD编辑时的放置与吸附");
 
     auto node = [](std::string key, std::string title, std::string category, ConfigControlTypeV2 type) {
         ConfigNodeV2 value;
@@ -430,9 +430,9 @@ void PotionHudModule::onMenuRegistered() {
         schema.node(std::move(value));
     };
 
-    section("display", "Display", "effects");
-    toggle("m_showText", "Show Text", "effects", "display");
-    auto title = node("m_showTitle", "Show Effect Name", "effects", ConfigControlTypeV2::Toggle);
+    section("display", "显示", "effects");
+    toggle("m_showText", "显示文字", "effects", "display");
+    auto title = node("m_showTitle", "显示效果名称", "effects", ConfigControlTypeV2::Toggle);
     title.section = "display";
     title.visibleWhen = {{"m_showText", ConfigConditionOpV2::Truthy, {}}};
     schema.node(std::move(title));
@@ -452,11 +452,11 @@ void PotionHudModule::onMenuRegistered() {
     keybind.section = "activation";
     schema.node(std::move(keybind));
 
-    section("effect_layout", "Effect Stack", "layout");
-    slider("m_uiScale", "UI Scale", "layout", "effect_layout", "0.5", "3", "0.05", "x");
-    slider("m_spacing", "Row Spacing", "layout", "effect_layout", "0.25", "3", "0.05", "x");
-    toggle("m_bottomUp", "Bottom Up", "layout", "effect_layout");
-    section("text_layout", "Text Placement", "layout");
+    section("effect_layout", "效果堆叠", "layout");
+    slider("m_uiScale", "界面缩放", "layout", "effect_layout", "0.5", "3", "0.05", "x");
+    slider("m_spacing", "行间距", "layout", "effect_layout", "0.25", "3", "0.05", "x");
+    toggle("m_bottomUp", "自下而上", "layout", "effect_layout");
+    section("text_layout", "文字放置", "layout");
     auto side = node("m_textSide", "Text Side", "layout", ConfigControlTypeV2::Choice);
     side.section = "text_layout";
     side.choiceStyle = ConfigChoiceStyleV2::Segmented;
@@ -476,8 +476,8 @@ void PotionHudModule::onMenuRegistered() {
     textOffset.visibleWhen = {{"m_showText", ConfigConditionOpV2::Truthy, {}}};
     schema.node(std::move(textOffset));
 
-    section("text_style", "Text Appearance", "text");
-    auto textSize = node("m_textSize", "Text Size", "text", ConfigControlTypeV2::SliderFloat);
+    section("text_style", "文字外观", "text");
+    auto textSize = node("m_textSize", "文字大小", "text", ConfigControlTypeV2::SliderFloat);
     textSize.section = "text_style";
     textSize.minValue = "4";
     textSize.maxValue = "20";
@@ -485,11 +485,11 @@ void PotionHudModule::onMenuRegistered() {
     textSize.unit = " px";
     textSize.visibleWhen = {{"m_showText", ConfigConditionOpV2::Truthy, {}}};
     schema.node(std::move(textSize));
-    auto shadow = node("m_textShadow", "Text Shadow", "text", ConfigControlTypeV2::Toggle);
+    auto shadow = node("m_textShadow", "文字阴影", "text", ConfigControlTypeV2::Toggle);
     shadow.section = "text_style";
     shadow.visibleWhen = {{"m_showText", ConfigConditionOpV2::Truthy, {}}};
     schema.node(std::move(shadow));
-    auto shadowOffset = node("m_shadowOffset", "Shadow Offset", "text", ConfigControlTypeV2::SliderFloat);
+    auto shadowOffset = node("m_shadowOffset", "阴影偏移", "text", ConfigControlTypeV2::SliderFloat);
     shadowOffset.section = "text_style";
     shadowOffset.minValue = "0.25";
     shadowOffset.maxValue = "5";
@@ -502,7 +502,7 @@ void PotionHudModule::onMenuRegistered() {
     schema.node(std::move(shadowOffset));
 
     section("text_colors", "字色", "colors");
-    auto mainColor = node("m_mainColor", "Main Color", "colors", ConfigControlTypeV2::Color);
+    auto mainColor = node("m_mainColor", "主颜色", "colors", ConfigControlTypeV2::Color);
     mainColor.section = "text_colors";
     mainColor.defaultValue = "#FFFFFFFF";
     mainColor.visibleWhen = {{"m_showText", ConfigConditionOpV2::Truthy, {}}};
@@ -532,12 +532,12 @@ void PotionHudModule::onMenuRegistered() {
     snapping.choiceStyle = ConfigChoiceStyleV2::Chips;
     snapping.options = {
         {"grid", "Grid", {}, "m_snapToGrid", false, {}, false},
-        {"elements", "Other Elements", {}, "m_snapToElements", false, {}, false},
+        {"elements", "其他元素", {}, "m_snapToElements", false, {}, false},
         {"center", "屏幕中心", {}, "m_snapToScreenCenter", false, {}, false}
     };
     schema.node(std::move(snapping));
     slider("m_gridSize", "Grid Size", "editor", "snapping", "1", "100", "1", " px");
-    slider("m_gridGap", "Gap Between Elements", "editor", "snapping", "0", "100", "1", " px");
+    slider("m_gridGap", "元素间距", "editor", "snapping", "0", "100", "1", " px");
     slider("m_snapThreshold", "吸附距离", "editor", "snapping", "1", "100", "1", " px");
 
     pl::modmenu::setConfigSchemaJson(moduleId, schema.toJson());
