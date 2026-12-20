@@ -28,7 +28,7 @@ static void _setupFogPlayer_hook(void* _this, void* screenContext, float a3) {
     }
 }
 
-NoFogModule::NoFogModule() : Module("NoFog", "Removes fog to improve visibility.") {
+NoFogModule::NoFogModule() : Module("NoFog", "移除雾以提升可见度") {
     m_patched = false;
     m_patchTarget = nullptr;
     g_nofogMod = this;
