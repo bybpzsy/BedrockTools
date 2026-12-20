@@ -249,7 +249,7 @@ void TablistModule::onFrame() {
         txtCmd.h = m_textSize;
         txtCmd.size = m_textSize;
         txtCmd.color = m_textColorHex;
-        txtCmd.text = "Tablist (Empty)";
+        txtCmd.text = "Tablist（空）";
         cmds.push_back(txtCmd);
 
         ::submitDrawCommands(moduleId, cmds);
